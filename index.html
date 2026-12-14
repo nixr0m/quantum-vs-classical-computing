@@ -1005,8 +1005,8 @@
               <span class="lang-badge">Python · Qiskit</span>
             </div>
             <div class="code-toolbar-actions">
-              <button class="action-btn btn-quantum btn-sm" id="runCodeSimBtn">▶ Kodu Simulyasiya Et</button>
-              <button class="action-btn btn-primary btn-sm" id="copyCodeBtn">📋 Kodu Kopyala</button>
+              <button type="button" class="action-btn btn-quantum btn-sm" id="runCodeSimBtn">▶ Kodu Simulyasiya Et</button>
+              <button type="button" class="action-btn btn-primary btn-sm" id="copyCodeBtn">📋 Kodu Kopyala</button>
             </div>
           </div>
 
@@ -1036,9 +1036,76 @@
           </div>
 
           <div class="terminal-output" id="codeTerminalOutput">
-            <div class="terminal-bar">$ python bell_state_qiskit.py</div>
-            <pre class="terminal-text" id="codeTerminalText">Bell vəziyyəti ölçmə nəticələri: {'00': 514, '11': 510}
-# İdeal dolaşıqlıq: yalnız 00 (~50.2%) və 11 (~49.8%) nəticələri alınır.</pre>
+            <div class="terminal-head">
+              <div class="terminal-bar">$ python bell_state_qiskit.py</div>
+              <span class="sim-run-badge" id="codeSimRunBadge">Gözləmədə · 1024 shots</span>
+            </div>
+            <pre class="terminal-text terminal-idle" id="codeTerminalText"># 1024 shot-luq Bell State simulyasiyasını icra etmək üçün «▶ Kodu Simulyasiya Et» düyməsinə basın.</pre>
+
+            <div class="code-sim-results hidden" id="codeSimResults" aria-live="polite">
+              <div class="code-sim-results-head">
+                <span class="code-sim-title">Bell State (|Φ⁺⟩) Ölçmə Ehtimal Paylanması</span>
+                <span class="code-sim-meta" id="codeSimTotalMeta">AerSimulator · shots = 1024</span>
+              </div>
+
+              <div class="code-prob-list">
+                <div class="code-prob-row">
+                  <div class="code-prob-label-row">
+                    <span class="code-ket-tag ket-entangled">|00⟩</span>
+                    <span class="code-prob-stats">
+                      <span class="code-shot-count" id="codeShot00">0 / 1024</span>
+                      <strong class="code-prob-pct classical-text" id="codePct00">0.0%</strong>
+                    </span>
+                  </div>
+                  <div class="code-prob-track">
+                    <div class="code-prob-fill fill-classical" id="codeBar00" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="code-prob-row is-zero">
+                  <div class="code-prob-label-row">
+                    <span class="code-ket-tag">|01⟩</span>
+                    <span class="code-prob-stats">
+                      <span class="code-shot-count" id="codeShot01">0 / 1024</span>
+                      <strong class="code-prob-pct muted-pct" id="codePct01">0.0%</strong>
+                    </span>
+                  </div>
+                  <div class="code-prob-track">
+                    <div class="code-prob-fill fill-zero" id="codeBar01" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="code-prob-row is-zero">
+                  <div class="code-prob-label-row">
+                    <span class="code-ket-tag">|10⟩</span>
+                    <span class="code-prob-stats">
+                      <span class="code-shot-count" id="codeShot10">0 / 1024</span>
+                      <strong class="code-prob-pct muted-pct" id="codePct10">0.0%</strong>
+                    </span>
+                  </div>
+                  <div class="code-prob-track">
+                    <div class="code-prob-fill fill-zero" id="codeBar10" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="code-prob-row">
+                  <div class="code-prob-label-row">
+                    <span class="code-ket-tag ket-entangled-q">|11⟩</span>
+                    <span class="code-prob-stats">
+                      <span class="code-shot-count" id="codeShot11">0 / 1024</span>
+                      <strong class="code-prob-pct quantum-text" id="codePct11">0.0%</strong>
+                    </span>
+                  </div>
+                  <div class="code-prob-track">
+                    <div class="code-prob-fill fill-quantum" id="codeBar11" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-sim-summary" id="codeSimSummary">
+                İdeal Bell dolaşıq vəziyyətində (|Φ⁺⟩ = (|00⟩ + |11⟩)/√2) 1024 ölçmənin təxminən ~50%-i |00⟩, ~50%-i isə |11⟩ verir; |01⟩ və |10⟩ nəticələri alınmır.
+              </div>
+            </div>
           </div>
         </div>
       </section>

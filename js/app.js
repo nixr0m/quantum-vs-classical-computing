@@ -300,14 +300,70 @@
      SECTION 7: QISKIT CODE COPY & SIMULATE EXECUTION
   -------------------------------------------------------------------------- */
   function initCodeBlockActions() {
+    const codeDisplay = document.getElementById("qiskitCodeDisplay");
     const copyBtn = document.getElementById("copyCodeBtn");
     const runBtn = document.getElementById("runCodeSimBtn");
     const termText = document.getElementById("codeTerminalText");
+    const runBadge = document.getElementById("codeSimRunBadge");
+    const simResults = document.getElementById("codeSimResults");
+    const simSummary = document.getElementById("codeSimSummary");
+
+    const shotEls = {
+      "00": document.getElementById("codeShot00"),
+      "01": document.getElementById("codeShot01"),
+      "10": document.getElementById("codeShot10"),
+      "11": document.getElementById("codeShot11")
+    };
+    const pctEls = {
+      "00": document.getElementById("codePct00"),
+      "01": document.getElementById("codePct01"),
+      "10": document.getElementById("codePct10"),
+      "11": document.getElementById("codePct11")
+    };
+    const barEls = {
+      "00": document.getElementById("codeBar00"),
+      "01": document.getElementById("codeBar01"),
+      "10": document.getElementById("codeBar10"),
+      "11": document.getElementById("codeBar11")
+    };
+
+    // Fallback: populate bell_state_qiskit.py if code element is empty
+    if (codeDisplay && !codeDisplay.textContent.trim() && DATA?.rawQiskitCode) {
+      const esc = (s) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      codeDisplay.innerHTML = DATA.rawQiskitCode
+        .split("\n")
+        .map((line, i) => {
+          const ln = String(i + 1).padStart(2, "0");
+          return `<span class="line"><span class="ln">${ln}</span>${esc(line)}</span>`;
+        })
+        .join("");
+    }
+
+    function getRawQiskitCode() {
+      if (DATA?.rawQiskitCode) return DATA.rawQiskitCode;
+      if (!codeDisplay) return "";
+      const lines = Array.from(codeDisplay.querySelectorAll(".line"));
+      if (lines.length) {
+        return lines
+          .map((lineEl) => {
+            const clone = lineEl.cloneNode(true);
+            clone.querySelectorAll(".ln").forEach((ln) => ln.remove());
+            return clone.textContent;
+          })
+          .join("\n");
+      }
+      return codeDisplay.textContent.trim();
+    }
 
     if (copyBtn) {
+      const defaultCopyLabel = copyBtn.textContent.trim();
+      let copyTimer = null;
+
       copyBtn.addEventListener("click", async () => {
-        const text = DATA.rawQiskitCode;
+        const text = getRawQiskitCode();
         let copied = false;
+
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
@@ -320,40 +376,104 @@
         if (!copied) {
           const ta = document.createElement("textarea");
           ta.value = text;
+          ta.setAttribute("readonly", "");
           ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "-9999px";
           ta.style.opacity = "0";
           document.body.appendChild(ta);
+          ta.focus();
           ta.select();
+          ta.setSelectionRange(0, text.length);
           try {
-            document.execCommand("copy");
-            copied = true;
+            copied = Boolean(document.execCommand("copy"));
           } catch (_) {
             copied = false;
           }
           document.body.removeChild(ta);
         }
 
-        const original = copyBtn.textContent;
+        if (copyTimer) clearTimeout(copyTimer);
+        copyBtn.classList.toggle("is-copied", copied);
         copyBtn.textContent = copied ? "✓ Kopyalandı!" : "Kopyalama dəstəklənmir";
-        setTimeout(() => {
-          copyBtn.textContent = original;
-        }, 1800);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          copyBtn.textContent = defaultCopyLabel;
+          copyTimer = null;
+        }, 2000);
       });
     }
 
     if (runBtn && termText) {
+      let runCount = 0;
+      let pulseTimer = null;
+
       runBtn.addEventListener("click", () => {
-        // Real binomial-like sampling of 1024 shots for Bell state
+        const shots = 1024;
+        runCount += 1;
+
+        // Binomial sampling for ideal Bell state |Φ+⟩ = (|00⟩ + |11⟩) / √2
         let c00 = 0;
-        for (let i = 0; i < 1024; i++) {
+        for (let i = 0; i < shots; i++) {
           if (Math.random() < 0.5) c00++;
         }
-        const c11 = 1024 - c00;
-        const p00 = ((c00 / 1024) * 100).toFixed(1);
-        const p11 = ((c11 / 1024) * 100).toFixed(1);
+        const c11 = shots - c00;
+        const counts = { "00": c00, "01": 0, "10": 0, "11": c11 };
+
+        const p00 = (c00 / shots) * 100;
+        const p11 = (c11 / shots) * 100;
+
+        termText.classList.remove("terminal-idle");
         termText.textContent =
           `Bell vəziyyəti ölçmə nəticələri: {'00': ${c00}, '11': ${c11}}\n` +
-          `# AerSimulator (shots=1024): |00⟩ = ${p00}%, |11⟩ = ${p11}% (|01⟩ və |10⟩ = 0.0%)`;
+          `# AerSimulator (shots=${shots}): |00⟩ = ${p00.toFixed(1)}%, |11⟩ = ${p11.toFixed(1)}% (|01⟩ və |10⟩ = 0.0%)`;
+
+        if (runBadge) {
+          runBadge.classList.add("active");
+          runBadge.textContent = `İcra #${runCount} · ${shots} shots · AerSimulator`;
+        }
+
+        if (simResults) {
+          const wasHidden = simResults.classList.contains("hidden");
+          simResults.classList.remove("hidden");
+
+          // Update counts, percentages, and animated probability bars
+          const applyBarValues = () => {
+            Object.entries(counts).forEach(([ket, count]) => {
+              const pct = (count / shots) * 100;
+              if (shotEls[ket]) shotEls[ket].textContent = `${count} / ${shots}`;
+              if (pctEls[ket]) pctEls[ket].textContent = `${pct.toFixed(1)}%`;
+              if (barEls[ket]) barEls[ket].style.width = `${pct.toFixed(2)}%`;
+            });
+          };
+
+          if (wasHidden) {
+            // Start from 0% on first reveal so CSS bar fill animates smoothly
+            Object.values(barEls).forEach((el) => {
+              if (el) el.style.width = "0%";
+            });
+            requestAnimationFrame(() => {
+              requestAnimationFrame(applyBarValues);
+            });
+          } else {
+            applyBarValues();
+          }
+
+          if (pulseTimer) clearTimeout(pulseTimer);
+          simResults.classList.remove("pulse");
+          void simResults.offsetWidth;
+          simResults.classList.add("pulse");
+          pulseTimer = setTimeout(() => {
+            simResults.classList.remove("pulse");
+            pulseTimer = null;
+          }, 550);
+        }
+
+        if (simSummary) {
+          const diffPct = Math.abs(p00 - 50).toFixed(1);
+          simSummary.textContent =
+            `İcra #${runCount}: 1024 ölçmədən ${c00} dəfə |00⟩ (${p00.toFixed(1)}%) və ${c11} dəfə |11⟩ (${p11.toFixed(1)}%) alındı (nəzəri 50%-dən statistik sapma: ±${diffPct}%). Kvant dolaşıqlığı səbəbindən |01⟩ və |10⟩ nəticələri 0%-dir.`;
+        }
       });
     }
   }
