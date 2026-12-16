@@ -10,7 +10,7 @@
   "use strict";
 
   const DATA = window.DECK_DATA;
-  let totalSections = 15;
+  let totalSections = 0;
   let currentIndex = 0;
   let viewMode = "deck"; // "deck" | "scroll"
 
@@ -19,8 +19,8 @@
   -------------------------------------------------------------------------- */
   function initNavigation() {
     const sections = Array.from(document.querySelectorAll(".slide-section"));
-    totalSections = sections.length || 1;
     const navItems = Array.from(document.querySelectorAll(".nav-item"));
+    const sidebarNav = document.getElementById("sidebarNav");
     const prevBtn = document.getElementById("prevSlideBtn");
     const nextBtn = document.getElementById("nextSlideBtn");
     const bottomPrevBtn = document.getElementById("bottomPrevBtn");
@@ -37,10 +37,17 @@
     const sidebarClose = document.getElementById("sidebarClose");
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
-    // Build bottom dot indicators
+    function getTotalSections() {
+      totalSections = sections.length || 1;
+      return totalSections;
+    }
+
+    getTotalSections();
+
+    // Build bottom dot indicators dynamically from DOM .slide-section elements
     if (deckDots) {
       deckDots.innerHTML = sections
-        .map((_, idx) => `<button class="deck-dot ${idx === 0 ? "active" : ""}" data-dot="${idx}" aria-label="Slayd ${idx + 1}"></button>`)
+        .map((_, idx) => `<button type="button" class="deck-dot ${idx === 0 ? "active" : ""}" data-dot="${idx}" aria-label="Slayd ${idx + 1}"></button>`)
         .join("");
 
       deckDots.querySelectorAll(".deck-dot").forEach((dot) => {
@@ -49,38 +56,62 @@
     }
 
     function closeMobileMenu() {
-      sidebar.classList.remove("open");
-      sidebarBackdrop.classList.remove("open");
+      sidebar?.classList.remove("open");
+      sidebarBackdrop?.classList.remove("open");
     }
 
     function openMobileMenu() {
-      sidebar.classList.add("open");
-      sidebarBackdrop.classList.add("open");
+      sidebar?.classList.add("open");
+      sidebarBackdrop?.classList.add("open");
     }
 
     menuToggle?.addEventListener("click", openMobileMenu);
     sidebarClose?.addEventListener("click", closeMobileMenu);
     sidebarBackdrop?.addEventListener("click", closeMobileMenu);
 
+    function scrollSidebarItemIntoView(activeBtn) {
+      if (!sidebarNav || !activeBtn) return;
+      const itemTop = activeBtn.offsetTop;
+      const itemBottom = itemTop + activeBtn.offsetHeight;
+      const viewTop = sidebarNav.scrollTop;
+      const viewBottom = viewTop + sidebarNav.clientHeight;
+      if (itemTop < viewTop) {
+        sidebarNav.scrollTo({ top: Math.max(0, itemTop - 8), behavior: "smooth" });
+      } else if (itemBottom > viewBottom) {
+        sidebarNav.scrollTo({ top: itemBottom - sidebarNav.clientHeight + 8, behavior: "smooth" });
+      }
+    }
+
     function updateActiveIndicators(idx) {
+      const total = getTotalSections();
       currentIndex = idx;
-      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(totalSections).padStart(2, "0")}`;
+      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
       if (slideCounter) slideCounter.textContent = numStr;
       if (sidebarProgressText) sidebarProgressText.textContent = numStr;
-      if (sidebarProgressFill) sidebarProgressFill.style.width = `${((idx + 1) / totalSections) * 100}%`;
+      if (sidebarProgressFill) sidebarProgressFill.style.width = `${((idx + 1) / total) * 100}%`;
 
-      navItems.forEach((btn, i) => btn.classList.toggle("active", i === idx));
-      navItems[idx]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      document.querySelectorAll(".deck-dot").forEach((dot, i) => dot.classList.toggle("active", i === idx));
+      let activeNavBtn = null;
+      navItems.forEach((btn, i) => {
+        const target = btn.dataset.section !== undefined ? Number(btn.dataset.section) : i;
+        const isActive = target === idx;
+        btn.classList.toggle("active", isActive);
+        if (isActive) activeNavBtn = btn;
+      });
+      scrollSidebarItemIntoView(activeNavBtn);
 
-      const isFirst = idx === 0;
-      const isLast = idx === totalSections - 1;
+      if (deckDots) {
+        deckDots.querySelectorAll(".deck-dot").forEach((dot, i) => dot.classList.toggle("active", i === idx));
+      }
+
+      const isFirst = idx <= 0;
+      const isLast = idx >= total - 1;
       [prevBtn, bottomPrevBtn].forEach((b) => { if (b) b.disabled = isFirst; });
       [nextBtn, bottomNextBtn].forEach((b) => { if (b) b.disabled = isLast; });
     }
 
     function goToSection(idx, skipScroll) {
-      const clamped = Math.max(0, Math.min(totalSections - 1, idx));
+      const total = getTotalSections();
+      const clamped = Math.max(0, Math.min(total - 1, idx));
       sections.forEach((sec, i) => sec.classList.toggle("active", i === clamped));
       updateActiveIndicators(clamped);
       closeMobileMenu();
@@ -94,8 +125,12 @@
       }
     }
 
-    navItems.forEach((btn) => {
-      btn.addEventListener("click", () => goToSection(Number(btn.dataset.section)));
+    navItems.forEach((btn, i) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = btn.dataset.section !== undefined ? Number(btn.dataset.section) : i;
+        goToSection(Number.isNaN(target) ? i : target);
+      });
     });
 
     [prevBtn, bottomPrevBtn].forEach((b) => b?.addEventListener("click", () => goToSection(currentIndex - 1)));
@@ -105,7 +140,9 @@
     viewModeToggle?.addEventListener("click", () => {
       viewMode = viewMode === "deck" ? "scroll" : "deck";
       document.body.dataset.viewMode = viewMode;
-      viewModeLabel.textContent = viewMode === "deck" ? "Slayd Rejimi" : "Tam Səhifə";
+      if (viewModeLabel) {
+        viewModeLabel.textContent = viewMode === "deck" ? "Slayd Rejimi" : "Tam Səhifə";
+      }
       if (viewMode === "scroll") {
         sections[currentIndex]?.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
@@ -134,8 +171,8 @@
         if (viewMode !== "scroll") return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const idx = Number(entry.target.dataset.index);
-            if (!Number.isNaN(idx)) updateActiveIndicators(idx);
+            const idx = sections.indexOf(entry.target);
+            if (idx !== -1) updateActiveIndicators(idx);
           }
         });
       },
