@@ -3151,6 +3151,112 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 /* ============================================================================
+   ANALOGY CALLOUTS, 2-COL GRID & COMPACT REFERENCES
+============================================================================ */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analogy-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(125deg, rgba(251, 191, 36, 0.08), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+.analogy-card.analogy-classical {
+  background: linear-gradient(125deg, rgba(34, 211, 238, 0.09), rgba(251, 191, 36, 0.06));
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+.analogy-card.analogy-quantum {
+  background: linear-gradient(125deg, rgba(168, 85, 247, 0.12), rgba(251, 191, 36, 0.07));
+  border-color: rgba(192, 132, 252, 0.34);
+}
+
+.analogy-emoji {
+  font-size: 1.55rem;
+  line-height: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(5, 8, 20, 0.6);
+  border: 1px solid var(--border-bright);
+  flex-shrink: 0;
+}
+
+.analogy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.analogy-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+}
+
+.analogy-body h3,
+.analogy-body h4 {
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.analogy-body p {
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+
+.ref-details {
+  border-radius: var(--radius-md);
+  background: rgba(8, 13, 30, 0.65);
+  border: 1px solid var(--border-subtle);
+  padding: 12px 18px;
+}
+
+.ref-details summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ref-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.ref-details summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--quantum);
+  font-size: 1.1rem;
+}
+
+.ref-details[open] summary::after {
+  content: "−";
+}
+
+.ref-details .references-list {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+/* ============================================================================
    RESPONSIVE BREAKPOINTS
 ============================================================================ */
 @media (max-width: 1120px) {
@@ -3208,8 +3314,11 @@ input[type="range"]::-webkit-slider-thumb {
   .topbar-meta {
     display: none;
   }
-  .grid-3, .grid-4, .hardware-grid, .security-grid, .nisq-grid, .formula-banner, .calc-metrics-grid, .academic-info-grid, .logic-gates-grid {
+  .grid-2, .grid-3, .grid-4, .hardware-grid, .security-grid, .nisq-grid, .formula-banner, .calc-metrics-grid, .academic-info-grid, .logic-gates-grid {
     grid-template-columns: 1fr;
+  }
+  .analogy-card {
+    flex-direction: column;
   }
   .vn-cpu-inner {
     grid-template-columns: 1fr;

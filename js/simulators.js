@@ -30,12 +30,12 @@ window.Simulators = (function () {
       btnA.dataset.state = String(valA);
       btnA.setAttribute("aria-pressed", String(valA === 1));
       btnA.querySelector(".bit-val").textContent = String(valA);
-      voltA.textContent = valA ? "+5 V (HIGH)" : "0 V (LOW)";
+      voltA.textContent = valA ? "+5 V (Açıq · 1)" : "0 V (Bağlı · 0)";
 
       btnB.dataset.state = String(valB);
       btnB.setAttribute("aria-pressed", String(valB === 1));
       btnB.querySelector(".bit-val").textContent = String(valB);
-      voltB.textContent = valB ? "+5 V (HIGH)" : "0 V (LOW)";
+      voltB.textContent = valB ? "+5 V (Açıq · 1)" : "0 V (Bağlı · 0)";
 
       const results = {
         AND: valA & valB,
@@ -185,8 +185,8 @@ window.Simulators = (function () {
       const phi = (phiDeg * Math.PI) / 180;
 
       // Update numeric readouts
-      thetaVal.textContent = `${thetaDeg}° (${(thetaDeg / 180).toFixed(2)}π)`;
-      phiVal.textContent = `${phiDeg}° (${(phiDeg / 180).toFixed(2)}π)`;
+      thetaVal.textContent = `${thetaDeg}°`;
+      phiVal.textContent = `${phiDeg}°`;
 
       const cosHalf = Math.cos(theta / 2);
       const sinHalf = Math.sin(theta / 2);
@@ -361,21 +361,21 @@ window.Simulators = (function () {
 
     function getHardwareComparison(n) {
       if (n <= 14) {
-        return ["Mikrokontroller / Brauzer", "Saniyənin mində birində lokal simulyasiya olunur"];
+        return ["Adi Telefon / Brauzer", "Göz qırpımında adi cihazda rahat hesablanır"];
       }
       if (n <= 24) {
-        return ["Adi Noutbuk (8–16 GiB)", "Python/Qiskit Aer ilə saniyələr ərzində rahat simulyasiya"];
+        return ["Adi Noutbuk (8–16 GB RAM)", "Ev kompüteri bir neçə saniyəyə təqlid edə bilir"];
       }
       if (n <= 31) {
-        return ["Güclü İş Stansiyası (16–32 GiB)", "30 kubit = 16 GiB RAM — fərdi kompüterin fiziki sərhədi"];
+        return ["Güclü Kompüter (16–32 GB RAM)", "30 kubit = 16 GB RAM — adi kompüterin limiti dolur"];
       }
       if (n <= 38) {
-        return ["Server Klasteri (TiB miqyası)", "Yüksək yaddaşlı məlumat mərkəzi düyünləri tələb edir"];
+        return ["Böyük Server Zalı (TB miqyası)", "Artıq adi kompüterlərə sığmır, serverlər lazımdır"];
       }
       if (n <= 44) {
-        return ["Milli Superkompüter", "40 kubit = 16 TiB RAM — yüzlərlə serverin paralel yaddaşı"];
+        return ["Milli Superkompüter", "40 kubit = 16 TB RAM — yüzlərlə güclü server lazımdır"];
       }
-      return ["Exascale Superkompüter Həddi", "50 kubit = 16 PiB RAM — tam vəziyyət vektoru saxlamaq praktiki mümkünsüzdür"];
+      return ["Dünyanın Ən Böyük Superkompüteri Belə Çatdırmır!", "50 kubit = 16 Petabayt RAM — klassik yaddaşla saxlamaq demək olar mümkünsüzdür"];
     }
 
     function update() {
@@ -393,8 +393,8 @@ window.Simulators = (function () {
       const log10 = n * Math.LOG10E * Math.LN2;
       const mantissa = Math.pow(10, log10 - Math.floor(log10)).toFixed(2);
       ampSciVal.textContent = n <= 12
-        ? `2^${n} = ${amps} baza vəziyyəti`
-        : `≈ ${mantissa} × 10^${Math.floor(log10)} baza vəziyyəti`;
+        ? `2^${n} = ${amps} mümkün vəziyyət`
+        : `Təxminən ${mantissa} × 10^${Math.floor(log10)} mümkün vəziyyət`;
 
       ramReqVal.textContent = formatBytesIEC(n);
 
@@ -490,31 +490,31 @@ window.Simulators = (function () {
 
       if (p00 > 0.99 && hasCNOT && !hasH) {
         return {
-          badge: "CNOT Təsirsizdir (q₀ = |0⟩)",
-          note: "Nəzarət kubiti q₀ = |0⟩ olduğu üçün CNOT hədəf kubiti (q₁) dəyişmədi. Dolaşıqlıq yaratmaq üçün əvvəl H (Hadamard) qapısını aktivləşdirin!"
+          badge: "Hələ Dolaşıqlıq Yoxdur",
+          note: "1-ci kubit hələ 0 olduğu üçün CNOT heç nəyi dəyişmədi. Əvvəlcə 1-ci addımı (H düyməsi) basaraq kubiti «fırlanan qəpik» halına gətirin!"
         };
       }
       if (p00 > 0.99) {
         return {
-          badge: "Başlanğıc Vəziyyət",
-          note: "Hər iki kubit klassik |00⟩ vəziyyətindədir. Superpozisiya yaratmaq üçün əvvəlcə H qapısını tətbiq edin."
+          badge: "Başlanğıc: Hər ikisi 0",
+          note: "Hər iki kubit adi 00 halındadır. Başlamaq üçün əvvəlcə «1. H qapısı» düyməsinə klikləyin."
         };
       }
       if (p00 > 0.49 && p10 > 0.49) {
         return {
-          badge: "Superpozisiya (Ayrılabilir)",
-          note: "Hadamard qapısı q₀ kubitini superpozisiyaya gətirdi: (|00⟩ + |10⟩)/√2. İndi kubitləri dolaşdırmaq üçün CNOT qapısını klikləyin!"
+          badge: "Superpozisiya Hazırdır (Fırlanan Qəpik)",
+          note: "Əla! İndi 1-ci kubit 50% 0, 50% 1 ehtimalındadır. İki kubiti bir-birinə bağlamaq üçün «2. CNOT» düyməsinə klikləyin!"
         };
       }
       if (p00 > 0.49 && p11 > 0.49) {
         return {
-          badge: "⚛ Bell Dolaşıq Vəziyyəti |Φ⁺⟩",
-          note: "Təbriklər! Maksimal dolaşıq Bell vəziyyəti yarandı: q₀ və q₁ ölçmədə həmişə sinxron (00 və ya 11) çıxacaq. İndi «1024 dəfə ölç» düyməsini sıxın!"
+          badge: "⚛ Dolaşıqlıq Yarandı (Bell Vəziyyəti)!",
+          note: "Kubitlər «bir cüt ayaqqabı» kimi bağlandı! İndi ya ikisi də 00, ya ikisi də 11 çıxacaq. Sınamaq üçün «▶ 1024 dəfə ölç» düyməsinə basın!"
         };
       }
       return {
-        badge: "Kvant Superpozisiyası",
-        note: "Cari 2-kubit kvant vəziyyəti hazırdır. Ehtimal paylanmasını görmək üçün ölçmə apara bilərsiniz."
+        badge: "Kvant Vəziyyəti Hazırdır",
+        note: "Nəticələri görmək üçün «▶ 1024 dəfə ölç» düyməsinə klikləyin."
       };
     }
 
@@ -565,13 +565,13 @@ window.Simulators = (function () {
       });
 
       if (totalShots === 0) {
-        chartFootnote.textContent = "«1024 dəfə ölç» düyməsini klikləyərək təsadüfi kvant ölçmə statistikasını müşahidə edin.";
+        chartFootnote.textContent = "«1024 dəfə ölç» düyməsinə klikləyib nəticələrin necə paylandığını görün.";
       } else if (noisy) {
         chartFootnote.textContent =
-          "Real NISQ aparatında depolarizasiya və oxuma xətaları səbəbindən idealda 0% olmalı |01⟩ və |10⟩ vəziyyətlərində də kiçik faizli xəta sızıntısı yaranır.";
+          "Real cihazlarda istilik və səs-küy ucbatından bəzən kiçik xətalar yaranır — buna görə |01⟩ və |10⟩ sütunlarında da az sayda səhv nəticə görünür.";
       } else {
         chartFootnote.textContent =
-          "İdeal ölçmədə nəticələr Born qaydasına uyğun paylanır (Bell vəziyyəti üçün ~50% |00⟩, ~50% |11⟩; |01⟩ və |10⟩ tamamilə 0%).";
+          "İdeal şəraitdə nəticələr təxminən 50% |00⟩ və 50% |11⟩ çıxır. Kubitlər dolaşıq olduğu üçün |01⟩ və |10⟩ heç vaxt alınmır!";
       }
     }
 
@@ -706,10 +706,10 @@ window.Simulators = (function () {
       nValEl.textContent = currentN.toLocaleString("en-US");
       clAvgEl.textContent = classicalAvg.toLocaleString("en-US");
       qOpsEl.textContent = groverOps.toLocaleString("en-US");
-      speedupEl.textContent = `${speedup >= 100 ? Math.round(speedup).toLocaleString("en-US") : speedup.toFixed(1)}× az sorğu`;
+      speedupEl.textContent = `${speedup >= 100 ? Math.round(speedup).toLocaleString("en-US") : speedup.toFixed(1)}× daha sürətli`;
 
-      raceClCounter.textContent = `${classicalAvg.toLocaleString("en-US")} orta / ${currentN.toLocaleString("en-US")} maks. sorğu`;
-      raceQCounter.textContent = `${groverOps.toLocaleString("en-US")} oracle sorğusu`;
+      raceClCounter.textContent = `Orta ${classicalAvg.toLocaleString("en-US")} / maks. ${currentN.toLocaleString("en-US")} səhifə`;
+      raceQCounter.textContent = `Cəmi ${groverOps.toLocaleString("en-US")} kvant addımı`;
 
       const { clPct, qPct } = getTargetWidths(classicalAvg, groverOps);
       raceClBar.style.width = `${clPct}%`;
@@ -749,8 +749,8 @@ window.Simulators = (function () {
         raceClBar.style.width = `${(clPct * eased).toFixed(2)}%`;
         raceQBar.style.width = `${Math.max(1.2, qPct * groverEased).toFixed(2)}%`;
 
-        raceClCounter.textContent = `${curClQueries.toLocaleString("en-US")} / ${classicalAvg.toLocaleString("en-US")} sorğu${t >= 1 ? " ✓" : "..."}`;
-        raceQCounter.textContent = `${curQQueries.toLocaleString("en-US")} / ${groverOps.toLocaleString("en-US")} sorğu${groverTimeRatio >= 1 ? " ✓ TAPILDI!" : "..."}`;
+        raceClCounter.textContent = `${curClQueries.toLocaleString("en-US")} / ${classicalAvg.toLocaleString("en-US")} səhifə${t >= 1 ? " ✓" : "..."}`;
+        raceQCounter.textContent = `${curQQueries.toLocaleString("en-US")} / ${groverOps.toLocaleString("en-US")} addım${groverTimeRatio >= 1 ? " ✓ TAPILDI!" : "..."}`;
 
         if (t < 1) {
           raceAnimId = requestAnimationFrame(tick);

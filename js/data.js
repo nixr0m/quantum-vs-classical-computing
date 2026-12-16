@@ -1,6 +1,6 @@
 /* ============================================================================
-   Akademik Məzmun Məlumatları (data.js)
-   Dil: Akademik Azərbaycan dili
+   Təqdimat Məlumatları (data.js)
+   Dil: Sadə, anlaşıqlı Azərbaycan dili + gündəlik həyat bənzətmələri
 ============================================================================ */
 
 window.DECK_DATA = {
@@ -8,403 +8,310 @@ window.DECK_DATA = {
     {
       year: "1936",
       shortTitle: "Alan Türinq",
-      fullTitle: "Alan Türinq və Universal Hesablama Modeli",
+      fullTitle: "Alan Türinq — Müasir Kompüterin İdeyası",
       era: "classical",
-      eraLabel: "Klassik Nəzəriyyə",
+      eraLabel: "Klassik Başlanğıc",
       summary:
-        "Alan Türinq «On Computable Numbers» məqaləsində Türinq maşını riyazi modelini irəli sürdü. Bu model alqoritm, hesablanabilənlik və universal kompüter anlayışlarının nəzəri əsasını qoydu.",
+        "Riyaziyyatçı Alan Türinq kağız üzərində istənilən hesablamanı addım-addım yerinə yetirə bilən sadə bir maşın (Türinq maşını) ideyasını yaratdı.",
       impact:
-        "Bütün müasir klassik kompüterlər (smartfonlardan superkompüterlərə qədər) hesablama gücü baxımından Türinq maşınına ekvivalentdir."
+        "Bu gün cibimizdəki telefonlardan ən böyük serverlərə qədər bütün adi kompüterlər məhz bu prinsip əsasında işləyir."
     },
     {
       year: "1947",
       shortTitle: "Tranzistor",
-      fullTitle: "Bell Laboratoriyasında Tranzistorun İxtirası",
+      fullTitle: "Tranzistorun İxtirası — Kiçik Elektron Açar",
       era: "classical",
       eraLabel: "Klassik Aparat",
       summary:
-        "Con Bardin, Uolter Bratteyn və Uilyam Şokli ilk yarımkeçirici tranzistoru yaratdılar. Elektron lampaları əvəz edən tranzistorlar miniatürləşmə və inteqral sxem inqilabını başlatdı.",
+        "Bell Laboratoriyasında alimlər böyük şüşə lampaları əvəz edən kiçik yarımkeçirici açar — tranzistoru icad etdilər.",
       impact:
-        "Mur qanunu boyunca milyardlarla tranzistorun bir çipə yerləşdirilməsini təmin etdi; lakin nanometr miqyasda kvant tunellənməsi yeni fiziki limit yaratdı."
+        "Tranzistorlar sayəsində otaq boyda kompüterlər cibimizə sığdı. Amma indi o qədər kiçiliblər ki, atom ölçüsünə çatanda fiziki sərhədlərə dirənirlər."
     },
     {
       year: "1981–82",
       shortTitle: "Riçard Feynman",
-      fullTitle: "Riçard Feynman: «Təbiət Klassik Deyil»",
+      fullTitle: "Riçard Feynman: «Təbiəti Anlamaq Üçün Kvant Kompüteri Lazımdır»",
       era: "quantum",
-      eraLabel: "Kvant Konsepsiyası",
+      eraLabel: "Kvant İdeyası",
       summary:
-        "Nobel mükafatçısı Riçard Feynman MIT konfransında (1981) və məşhur 1982 məqaləsində kvant mexaniki sistemlərin klassik kompüterlərdə eksponensial resurs tələb etdiyini göstərərək kvant simulyatoru ideyasını irəli sürdü.",
+        "Nobel mükafatlı fizik Riçard Feynman gördü ki, adi kompüterlər atom və molekulların davranışını hesablamaqda çox çətinlik çəkir.",
       impact:
-        "«Təbiətin simulyasiyasını qurmaq istəyirsinizsə, onu kvant mexaniki edin» fikri kvant kompüter elminin rəsmi başlanğıc nöqtəsi sayılır."
+        "«Təbiət kvant qanunları ilə işləyirsə, onu hesablayan kompüter də kvant olmalıdır» fikri kvant kompüter elmini başlatdı."
     },
     {
       year: "1985",
       shortTitle: "Devid Doyç",
-      fullTitle: "Devid Doyç və Universal Kvant Kompüteri",
+      fullTitle: "Devid Doyç — İlk Kvant Kompüteri Planı",
       era: "quantum",
-      eraLabel: "Kvant Nəzəriyyəsi",
+      eraLabel: "Kvant Modeli",
       summary:
-        "Oksford fiziki Devid Doyç Universal Kvant Türinq Maşını və kvant məntiq qapıları dövrəsi modelini formallaşdıraraq istənilən fiziki prosesi simulyasiya edə bilən kvant cihazı nəzəriyyəsini qurdu.",
+        "Fizik Devid Doyç kvant kompüterinin nəzəri iş sxemini və kubitlər üzərində işləyən ilk sadə kvant alqoritmini təqdim etdi.",
       impact:
-        "Kvant paralelizmi və kvant interferensiyasının ilk riyazi alqoritm nümunəsini (Doyç alqoritmi) təqdim etdi."
+        "Kvant kompüterinin yalnız molekullar üçün deyil, bir çox müxtəlif məsələlər üçün qurula biləcəyini sübut etdi."
     },
     {
       year: "1994",
       shortTitle: "Peter Şor",
-      fullTitle: "Peter Şor və Polinomial Faktorizasiya Alqoritmi",
+      fullTitle: "Peter Şor — Şifrələri Sındıran Alqoritm",
       era: "quantum",
-      eraLabel: "Alqoritmik Sıçrayış",
+      eraLabel: "Böyük Sıçrayış",
       summary:
-        "Peter Şor böyük tam ədədlərin sadə vuruqlara ayrılması və diskret loqarifm məsələsi üçün polinomial zamanlı kvant alqoritmini kəşf etdi.",
+        "Peter Şor çox böyük ədədləri sadə vuruqlara (məsələn, 15 = 3 × 5 kimi, amma yüzlərlə rəqəmli ədədləri) olduqca sürətli ayıran kvant alqoritmi tapdı.",
       impact:
-        "Kvant hesablamasını nəzəri maraqdan qlobal kibertəhlükəsizlik məsələsinə çevirdi: RSA və ECC kriptoqrafiyasına qarşı Post-Kvant Kriptoqrafiya (PQC) ehtiyacını doğurdu."
+        "Bütün dünya internet şifrələməsini (RSA) yenidən düşünməyə başladı və kvanta davamlı yeni təhlükəsizlik standartlarının yaradılmasına təkan verdi."
     },
     {
       year: "1996",
       shortTitle: "Lov Qrover",
-      fullTitle: "Lov Qrover və Kvant Axtarış Alqoritmi",
+      fullTitle: "Lov Qrover — Qarışıq Siyahıda Sürətli Axtarış",
       era: "quantum",
-      eraLabel: "Alqoritmik Sıçrayış",
+      eraLabel: "Böyük Sıçrayış",
       summary:
-        "Lov Qrover strukturlaşmamış N elementli fəzada axtarış məsələsini klassik O(N) əvəzinə O(√N) sorğu ilə həll edən amplitud gücləndirmə alqoritmini yaratdı.",
+        "Lov Qrover sıralanmamış böyük bir bazada (məsələn, 10,000 səhifəlik qarışıq kitabda) axtarılan məlumatı adi üsuldan qat-qat az addımda tapan üsul yaratdı.",
       impact:
-        "Geniş spektrli axtarış və optimallaşdırma məsələlərində kvadratik sürətlənmə göstərdi və simmetrik şifrələmə (AES) üçün açar ölçülərinin 256-bitə qaldırılmasını əsaslandırdı."
+        "Axtarış və optimallaşdırma məsələlərində kvant üstünlüyünü hamının başa düşəcəyi sadə formada göstərdi."
     },
     {
       year: "2019",
       shortTitle: "Google Sycamore",
-      fullTitle: "Google Eksperimental Kvant Üstünlüyü (Sycamore)",
+      fullTitle: "Google Sycamore — İlk Real Sınaq Rekordu",
       era: "quantum",
-      eraLabel: "Eksperimental Mərhələ",
+      eraLabel: "Real Cihazlar",
       summary:
-        "Google AI Quantum komandası 53 aktiv superkeçirici kubitlik Sycamore prosessorunda təsadüfi kvant dövrəsi nümunələməsini (RCS) ~200 saniyədə icra etdiyini Nature jurnalında dərc etdi.",
+        "Google komandası 53 kubitlik real kvant prosessorunda xüsusi bir hesablamanı cəmi 200 saniyəyə yerinə yetirdi.",
       impact:
-        "Praktiki faydalı məsələ olmasa da, laboratoriya şəraitində real kvant prosessorunun xüsusi tapşırıqda klassik superkompüterləri üstələyə bildiyini nümayiş etdirdi."
+        "Bu hələ gündəlik məsələ olmasa da, kvant kompüterlərinin artıq nəzəriyyədən çıxıb real laboratoriyalarda işlədiyini sübut etdi."
     }
   ],
 
   vonNeumann: {
     cu: {
-      title: "CU — İdarəetmə Qurğusu (Control Unit)",
-      latency: "1 takt (~0.25 ns @ 4 GHz)",
-      desc: "Yaddaşdan proqram təlimatlarını ardıcıl oxuyur (Fetch), deşifrələyir (Decode) və icra üçün ALU, registrlər və yaddaş arasında sinxron idarəetmə siqnalları göndərir."
+      title: "CU — İdarəetmə Qurğusu (Ofisin Rəhbəri)",
+      latency: "Saniyənin milyardda biri (~0.25 ns)",
+      desc: "Proqramın əmrlərini növbə ilə oxuyur və digər hissələrə «indi topla», «indi yaddaşdan götür» kimi göstərişlər verir. Mətbəxdə işləri bölüşdürən baş aşpaz kimidir."
     },
     alu: {
-      title: "ALU — Hesab-Məntiq Qurğusu (Arithmetic Logic Unit)",
-      latency: "1–3 takt (~0.3–1 ns)",
-      desc: "Milyonlarla məntiq qapısından (AND, OR, XOR, NAND) qurulmuşdur. İkili ədədlər üzərində toplama, çıxma, bit sürüşdürmə və məntiqi müqayisə əməliyyatlarını yerinə yetirir."
+      title: "ALU — Hesab-Məntiq Qurğusu (Əsas Usta)",
+      latency: "Çox sürətli (~0.3–1 ns)",
+      desc: "Bütün riyazi hesablamaları (toplama, çıxma) və müqayisələri (böyükdür/kiçikdir) yerinə yetirir. İçərisində milyonlarla sadə məntiq qapısı (AND, OR, XOR) işləyir."
     },
     reg: {
-      title: "CPU Registrləri (Registers)",
-      latency: "< 0.3 ns · Bir neçə yüz bayt",
-      desc: "Prosessorun nüvəsi daxilində yerləşən ən sürətli yaddaş yuvalarıdır. ALU-nun cari anda emal etdiyi operandları, ünvanları və status bayraqlarını saxlayır."
+      title: "Registrlər (Əlinin Altındakı Qeyd Kağızı)",
+      latency: "Ən sürətli (< 0.3 ns)",
+      desc: "Prosessorun düz içində olan ən sürətli, amma çox kiçik yaddaşdır. Hal-hazırda üzərində işlənilən rəqəmlər saniyəlik olaraq burada saxlanılır."
     },
     cache: {
-      title: "Keş Yaddaş (L1 / L2 / L3 Cache · SRAM)",
-      latency: "1–15 ns · KiB – MiB",
-      desc: "CPU ilə RAM arasındakı sürət fərqini («Fon Neyman dar boğazı»nı) azaltmaq üçün tez-tez istifadə olunan təlimat və verilənləri prosessora yaxın saxlayır."
+      title: "Keş Yaddaş — L1/L2/L3 (İş Masası)",
+      latency: "Çox sürətli (1–15 ns)",
+      desc: "Tez-tez lazım olan məlumatları prosessorun düz yanında saxlayır ki, hər dəfə uzaqdakı RAM-a gedib vaxt itirməsin."
     },
     ram: {
-      title: "RAM — Operativ Yaddaş (DRAM)",
-      latency: "50–100 ns · 8 – 256+ GiB",
-      desc: "Aktiv işləyən proqramların kodunu və verilənlərini birgə saxlayır (Fon Neyman prinsipi: «saxlanan proqram» konsepsiyası). Enerji kəsildikdə məzmunu silinir."
+      title: "RAM — Operativ Yaddaş (Açıq Rəf)",
+      latency: "Orta sürət (50–100 ns)",
+      desc: "Hazırda açıq olan proqramların və oyunların işlədiyi yerdir. Kompüteri söndürəndə (elektrik kəsiləndə) buradakı məlumatlar silinir."
     },
     ssd: {
-      title: "SSD / NVMe — Daimi Yaddaş (Flash)",
-      latency: "20–100 µs · GiB – TiB",
-      desc: "Əməliyyat sistemi, fayllar və verilənlər bazalarının uzunmüddətli, enerjidən asılı olmayan saxlanmasını təmin edir. Kvant sistemlərində belə sabit birbaşa kvant yaddaşı yoxdur."
+      title: "SSD / Disk — Daimi Yaddaş (Böyük Anbar)",
+      latency: "Nisbətən yavaş (20–100 µs)",
+      desc: "Şəkillər, sənədlər və proqramlar burada illərlə qalır. Maraqlı fərq: kvant kompüterlərində kubitləri uzun müddət saxlayan belə bir «kvant SSD» hələ mövcud deyil."
     }
   },
-
-  quantumGates: [
-    {
-      symbol: "X",
-      type: "1-Kubit · Pauli-X",
-      name: "Kvant NOT (Bit Çevirməsi)",
-      desc: "Bloch sferasında X oxu ətrafında 180° (π) fırlanma icra edir. |0⟩ vəziyyətini |1⟩-ə, |1⟩-i isə |0⟩-a çevirir.",
-      action: "X|0⟩ = |1⟩,  X|1⟩ = |0⟩"
-    },
-    {
-      symbol: "Z",
-      type: "1-Kubit · Pauli-Z",
-      name: "Faza Çevirməsi (Phase Flip)",
-      desc: "Z oxu ətrafında π fırlanma edir. |0⟩ dəyişmir, |1⟩ amplitudunun işarəsi mənfiyə çevrilir (interferensiya üçün kritikdir).",
-      action: "Z|0⟩ = |0⟩,  Z|1⟩ = −|1⟩"
-    },
-    {
-      symbol: "S",
-      type: "1-Kubit · √Z",
-      name: "S Faza Qapısı (π/2)",
-      desc: "Z oxu ətrafında 90° (π/2) faza sürüşməsi yaradır. |1⟩ vəziyyətini i kompleks ədədinə vurur; Clifford qapı dəstinə daxildir.",
-      action: "S|1⟩ = i|1⟩  (S² = Z)"
-    },
-    {
-      symbol: "T",
-      type: "1-Kubit · π/8",
-      name: "T Qapısı (π/4 Faza)",
-      desc: "Clifford qapıları ({H, S, CNOT}) təklikdə klassik kompüterlə simulyasiya oluna bilir. T qapısının əlavə edilməsi universal kvant hesablamasını təmin edir.",
-      action: "T|1⟩ = e^(iπ/4)|1⟩  (T² = S)"
-    },
-    {
-      symbol: "CCX",
-      type: "3-Kubit · CCNOT",
-      name: "Toffoli Qapısı",
-      desc: "İki nəzarət kubiti (c₁, c₂) hər ikisi |1⟩ olduqda hədəf kubiti çevirir. Dönər (reversible) məntiqdə klassik NAND qapısının analoqu kimi universaldır.",
-      action: "|a, b, c⟩ → |a, b, c ⊕ (a·b)⟩"
-    }
-  ],
 
   hardwarePlatforms: [
     {
-      name: "Superkeçirici Kubitlər",
-      subtitle: "Transmon · Cozefson Keçidləri",
-      temp: "~10–20 mK",
-      desc: "Alüminium/niobium əsaslı qeyri-xətti Cozefson keçidləri mikrodalğa impulsları ilə idarə olunur. Yarımmikron litografiya ilə istehsal edilə bilir.",
+      name: "Superkeçirici Çiplər",
+      subtitle: "Ən Məşhur Yanaşma",
+      temp: "-273°C (Kosmosdan soyuq)",
+      desc: "Xüsusi soyuducularda sıfıra yaxın temperaturda işləyən mikroçiplərdir. Adi çip texnologiyasına bənzər üsulla hazırlanır və çox sürətli əməliyyat aparır.",
       specs: [
-        ["Qapı sürəti", "Çox sürətli (20–100 ns)"],
-        ["Koherentlik", "Orta (~100–500 µs)"],
-        ["Liderlər", "IBM, Google, Rigetti"]
+        ["Üstünlük", "Çox sürətli işləmə"],
+        ["Çətinlik", "Nəhəng soyuducu tələb edir"],
+        ["Kimlər istifadə edir", "IBM, Google"]
       ]
     },
     {
-      name: "İon Tələləri (Trapped Ions)",
-      subtitle: "Elektromaqnit Tələ + Lazer",
-      temp: "Ultra-vakuum + Lazer soyutma",
-      desc: "Yüklü atomlar (Yb⁺, Ca⁺) elektromaqnit sahəsində asılı saxlanılır. Təbii olaraq identik kubitlər, çox yüksək dəqiqlik (fidelity) və tam əlaqəlilik təklif edir.",
+      name: "İon Tələləri (Atomlar)",
+      subtitle: "Lazerlə İdarə Olunan Atomlar",
+      temp: "Vakuum + Lazer",
+      desc: "Tək-tək yüklü atomlar havada elektromaqnit sahəsində saxlanılır və lazer şüaları ilə idarə olunur. Kubitləri çox dəqiq və az xətalı olur.",
       specs: [
-        ["Qapı sürəti", "Nisbətən yavaş (10–200 µs)"],
-        ["Əlaqəlilik", "Tam (All-to-All)"],
-        ["Liderlər", "Quantinuum, IonQ"]
+        ["Üstünlük", "Çox yüksək dəqiqlik"],
+        ["Çətinlik", "Əməliyyatlar nisbətən yavaşdır"],
+        ["Kimlər istifadə edir", "IonQ, Quantinuum"]
       ]
     },
     {
-      name: "Neytral Atomlar (Ridberq)",
-      subtitle: "Optik Maşalar (Optical Tweezers)",
-      temp: "µK (Lazer soyutma)",
-      desc: "Lazer şüaları ilə 2D/3D massivlərdə düzülən neytral atomlar Ridberq vəziyyətinə həyəcanlandırılaraq dolaşıqlıq yaradır. Hesablama zamanı atomlar fiziki olaraq daşına bilir.",
+      name: "Fotonik (İşıq) Sistemlər",
+      subtitle: "İşıq Zərrəcikləri (Fotonlar)",
+      temp: "Otaq temperaturuna yaxın",
+      desc: "Məlumatı atomlar əvəzinə işıq zərrəciklərində (fotonlarda) daşıyır. Mövcud fiber-optik internet kabelləri ilə uyğun işləyə bilir.",
       specs: [
-        ["Miqyaslama", "Yüzlərlə–minlərlə atom"],
-        ["Topologiya", "Dinamik dəyişən"],
-        ["Liderlər", "QuEra, Pasqal, Atom Computing"]
+        ["Üstünlük", "Ətraf səs-küyə davamlıdır"],
+        ["Çətinlik", "İşıq zərrəciklərini itirməmək çətindir"],
+        ["Kimlər istifadə edir", "Xanadu, PsiQuantum"]
       ]
     },
     {
-      name: "Fotonik Sistemlər",
-      subtitle: "İşıq Kvantları · Optik Çiplər",
-      temp: "Otaq temperaturu (detektor kriogen)",
-      desc: "İnformasiya fotonların polyarizasiyası və ya zaman/yol rejimlərində kodlanır. Dekoherensiyaya çox davamlıdır və mövcud fiber-optik şəbəkələrlə uyğundur.",
+      name: "Silikon Spin Kubitləri",
+      subtitle: "Adi Çip Materialında Kubit",
+      temp: "Çox soyuq (~-272°C)",
+      desc: "Müasir prosessorların hazırlandığı silikondan istifadə edir və tək bir elektronun fırlanma (spin) istiqamətini kubit kimi işlədir.",
       specs: [
-        ["Əsas üstünlük", "Ətraf səs-küyə davamlılıq"],
-        ["Əsas çətinlik", "Foton itkisi, 2-kubit qapısı"],
-        ["Liderlər", "PsiQuantum, Xanadu"]
-      ]
-    },
-    {
-      name: "Spin Kubitləri (Silikon)",
-      subtitle: "Kvant Nöqtələri · Elektron Spini",
-      temp: "~100 mK – 1 K",
-      desc: "Silikon yarımkeçirici kvant nöqtələrində tək elektronun spin vəziyyətindən istifadə edir. Mövcud CMOS fabrik infrastrukturundan faydalanma və yüksək sıxlıq potensialına malikdir.",
-      specs: [
-        ["Fiziki ölçü", "Çox kiçik (~50–100 nm)"],
-        ["Üstünlük", "CMOS inteqrasiya potensialı"],
-        ["Liderlər", "Intel, Diraq, QuTech"]
-      ]
-    },
-    {
-      name: "Topoloji Yanaşma",
-      subtitle: "Mayorana Kvazizərrəcikləri",
-      temp: "~10 mK",
-      desc: "Kvant informasiyasını qlobal topoloji xassələrdə qoruyaraq lokal səs-küyə qarşı təbii aparat müdafiəsi yaratmağı hədəfləyir. Hələ aktiv elmi-eksperimental tədqiqat mərhələsindədir.",
-      specs: [
-        ["Potensial", "Çox aşağı xəta dərəcəsi"],
-        ["Status", "Erkən tədqiqat / prototip"],
-        ["Lider", "Microsoft Quantum"]
+        ["Üstünlük", "Çox kiçikdir, milyonlarla yerləşə bilər"],
+        ["Çətinlik", "Hələ inkişaf mərhələsindədir"],
+        ["Kimlər istifadə edir", "Intel, QuTech"]
       ]
     }
   ],
 
-  complexityClasses: {
-    P: {
-      title: "P — Polinomial Zaman (Deterministik Klassik)",
-      desc: "Deterministik klassik kompüterdə giriş ölçüsünə görə polinomial vaxtda (O(nᵏ)) səmərəli həll edilən məsələlər. Nümunələr: çeşidləmə, ən qısa yol (Dijkstra), sadəlik testi (AKS)."
-    },
-    BPP: {
-      title: "BPP — Məhdud Xətalı Ehtimalı Polinomial Zaman",
-      desc: "Təsadüfi ədədlərdən istifadə edən klassik kompüterdə polinomial vaxtda ≥2/3 ehtimalla düzgün həll olunan məsələlər. Ehtimal olunur ki, P = BPP."
-    },
-    BQP: {
-      title: "BQP — Məhdud Xətalı Kvant Polinomial Zamanı",
-      desc: "Universal kvant kompüterində polinomial sayda qapı ilə ≥2/3 ehtimalla həll olunan məsələlər. P ⊆ BPP ⊆ BQP ⊆ PSPACE. Tam ədədlərin faktorizasiyası (Şor) və kvant sistem simulyasiyası BQP-dədir."
-    },
-    NP: {
-      title: "NP — Qeyri-deterministik Polinomial Zaman",
-      desc: "Verilmiş namizəd həllin düzgünlüyünü klassik kompüterdə polinomial vaxtda yoxlamaq mümkün olan məsələlər (məs., faktorizasiya, Sudoku, SAT)."
-    },
-    NPC: {
-      title: "NP-Tam (NP-Complete)",
-      desc: "NP sinfinin ən çətin məsələləri (SAT, Səyyar Satıcı). Müasir elmi konsensusa görə NP-tam məsələlər BQP-yə daxil deyil — yəni kvant kompüterləri də onları polinomial vaxtda həll edə bilmir (yalnız Qroverlə kvadratik sürətlənmə mümkündür)."
-    }
-  },
-
   comparisonRows: [
     {
-      criterion: "1. İnformasiya",
+      criterion: "1. Əsas Vahid",
       category: "fundamentals",
       catLabel: "Əsaslar",
-      classical: "Bit: yalnız 0 və ya 1 diskret vəziyyəti. n bit eyni anda yalnız 1 klassik kombinasiyanı ifadə edir.",
-      quantum: "Kubit: |ψ⟩ = α|0⟩ + β|1⟩ kompleks amplitudlu superpozisiya. n kubit 2ⁿ ölçülü kompleks Hilbert fəzasında işləyir.",
-      insight: "2ⁿ amplitud eyni anda 2ⁿ məlumatı oxumaq demək deyil; ölçmə yenə yalnız n klassik bit qaytarır. Güc interferensiyadadır."
+      classical: "Bit: ya 0, ya 1. Masa üstündə duran qəpik kimi — yalnız bir üzü görünür.",
+      quantum: "Kubit: fırlanan qəpik kimi ölçülənə qədər 0 və 1-in hər ikisinin ehtimalını daşıyır (Superpozisiya).",
+      insight: "10 kubit eyni anda 1,024 kombinasiyanın ehtimalını idarə edə bilər, amma ölçəndə yenə tək bir 10-bitlik cavab oxunur."
     },
     {
-      criterion: "2. Əməliyyat",
+      criterion: "2. İşləmə Üsulu",
       category: "fundamentals",
       catLabel: "Əsaslar",
-      classical: "Deterministik Bul məntiq qapıları (AND, OR, XOR, NAND). Əməliyyatların əksəriyyəti dönməzdir (informasiya silinə bilər).",
-      quantum: "Unitar (dönər) xətti matrislər (H, X, Z, T, CNOT). Ölçmə istisna olmaqla bütün kvant təkamülü riyazi olaraq dönərdir (U†U = I).",
-      insight: "Unitarlıq normallaşdırmanı (|α|² + |β|² = 1) qoruyur və amplitudların faza vasitəsilə bir-birini gücləndirməsini və ya ləğv etməsini təmin edir."
+      classical: "Addım-addım işıq açarları (AND, OR, XOR) ilə qəti qaydalar üzrə hesablayır.",
+      quantum: "Dalğalar kimi işləyən kvant qapıları ilə doğru cavabları gücləndirir, yanlışları söndürür (İnterferensiya).",
+      insight: "Kvant kompüterinin sirri «hər şeyi eyni anda yoxlamaq» deyil, yanlış cavabların dalğalarını bir-birinə söndürtməkdir."
     },
     {
-      criterion: "3. Nəticə",
+      criterion: "3. Nəticənin Dəqiqliyi",
       category: "fundamentals",
       catLabel: "Əsaslar",
-      classical: "Tam deterministik: eyni proqram və giriş 100% eyni nəticəni verir (tək icra kifayətdir).",
-      quantum: "Ehtimalı (stoxastik): ölçmə Born qaydasına görə kollaps yaradır. Etibarlı cavab üçün dövrə yüzlərlə–minlərlə dəfə (shots) təkrarlanır.",
-      insight: "Kvant alqoritmlərinin məqsədi doğru cavabın ölçülmə ehtimalını 1-ə yaxınlaşdırmaqdır (BQP tərifində ≥ 2/3)."
+      classical: "100% qəti nəticə: proqramı 1 dəfə işlətsəniz kifayətdir, həmişə eyni cavab çıxır.",
+      quantum: "Ehtimallı nəticə: cavab təsadüfilik daşıdığı üçün proqram 1000 dəfə işlədilir və ən çox çıxan cavab götürülür.",
+      insight: "Məhz buna görə interaktiv sınaqlarda «1024 dəfə ölç» (shots) düyməsindən istifadə edirik."
     },
     {
-      criterion: "4. Yaddaş",
+      criterion: "4. Yaddaş və Kopyalama",
       category: "hardware",
       catLabel: "Aparat & Fizika",
-      classical: "İyerarxik və sabit yaddaş (Registr → Keş → RAM → SSD). Məlumat sərbəst kopyalana və illərlə saxlana bilər.",
-      quantum: "Çox qısaömürlü koherent vəziyyət (µs–ms). Klonlaşdırmama teoreminə görə naməlum kvant vəziyyəti kopyalanmır; klassik RAM idarəetməsi tələb olunur.",
-      insight: "Praktiki, sürətli və böyük həcmli QRAM (Kvant RAM) hələ açıq mühəndislik problemidir."
+      classical: "RAM və SSD-də illərlə saxlanır; istənilən faylı saniyədə min dəfə kopyalamaq (Ctrl+C) olur.",
+      quantum: "Kubitlər saniyənin mində birində məlumatı itirir və naməlum kvant vəziyyətini kopyalamaq fiziki olaraq mümkün deyil.",
+      insight: "Kopyalamağın mümkünsüz olması yaddaş üçün çətinlikdir, amma gizli məlumatı dinləmədən qorumaq üçün üstünlükdür."
     },
     {
-      criterion: "5. Etibarlılıq",
+      criterion: "5. Xəta və Etibarlılıq",
       category: "hardware",
       catLabel: "Aparat & Fizika",
-      classical: "Çox yüksək etibarlılıq: tranzistor xəta ehtimalı < 10⁻¹⁵; sadə ECC yaddaş tam kifayət edir.",
-      quantum: "Həssas və səs-küylü: 2-kubit qapı xətaları ~10⁻³–10⁻², dekoherensiya yüksəkdir. 1 məntiqi kubit üçün 100–1000 fiziki kubit (QEC) lazımdır.",
-      insight: "Xəta korreksiyası (Surface Code / qLDPC) NISQ-dən xətaya davamlı dövrə keçidin əsas açarıdır."
+      classical: "Çox etibarlıdır — trilyonlarla əməliyyatda demək olar heç xəta olmur.",
+      quantum: "Çox həssasdır — ən kiçik istilik və ya titrəyiş xəta yaradır. 1 etibarlı kubit üçün 100–1000 fiziki kubit lazımdır.",
+      insight: "Bugünkü mərhələyə NISQ (səs-küylü orta ölçülü kvant cihazları) deyilir."
     },
     {
-      criterion: "6. Mühit",
+      criterion: "6. İşləmə Mühiti",
       category: "hardware",
       catLabel: "Aparat & Fizika",
-      classical: "Otaq temperaturu, hava/maye soyutma. Cib telefonlarından peyklərə qədər portativ və kütləvi istifadə.",
-      quantum: "Ekstremal izolyasiya: ~10–20 mK seyreltmə soyuducuları (kosmosdan soyuq), ultra-vakuum, maqnit ekranlama və ya həssas lazer optikası.",
-      insight: "Buna görə yaxın onilliklərdə kvant kompüterləri fərdi noutbuklara deyil, bulud data-mərkəzlərinə inteqrasiya olunacaq."
+      classical: "Otaq temperaturunda, cibimizdə, masamızda rahat işləyir.",
+      quantum: "Xüsusi laboratoriyalarda -273°C soyuducular və ya lazerli vakuum kameraları tələb edir.",
+      insight: "Buna görə «kvant noutbuk» olmayacaq — kvant cihazlarına bulud (internet) üzərindən qoşulacağıq."
     },
     {
-      criterion: "7. Proqramlar",
+      criterion: "7. Harada Güclüdür?",
       category: "scale",
-      catLabel: "Proqram & Miqyas",
-      classical: "Ümumi təyinatlı: ƏS, veb, verilənlər bazaları, video/qrafika, süni intellekt təlimi, mühəndislik CAD.",
-      quantum: "İxtisaslaşmış elmi alt-məsələlər: kvant kimyası, material simulyasiyası, faktorizasiya (Şor), bəzi optimallaşdırma və xətti sistemlər.",
-      insight: "Gündəlik proqramlarda (məs. mətn redaktoru, SQL) kvant kompüterinin heç bir üstünlüyü yoxdur."
+      catLabel: "İstifadə & Güc",
+      classical: "Gündəlik hər işdə: telefonlar, oyunlar, veb saytlar, Word/Excel, video, adi süni intellekt.",
+      quantum: "Yalnız xüsusi çətin elmi işlərdə: yeni dərman və batareya kəşfi, böyük şifrələrin təhlili, mürəkkəb optimallaşdırma.",
+      insight: "YouTube izləmək və ya mətn yazmaq üçün kvant kompüterinin heç bir faydası yoxdur."
     },
     {
-      criterion: "8. Miqyaslama",
+      criterion: "8. Böyümə Sürəti",
       category: "scale",
-      catLabel: "Proqram & Miqyas",
-      classical: "Yetkin CMOS ekosistemi (100+ milyard tranzistor/çip), lakin atom miqyasında fiziki limitlərə və kvant simulyasiyasında eksponensial divara dirənir.",
-      quantum: "Hər əlavə kubit vəziyyət fəzasını 2 dəfə artırır, lakin kubitlər arası kross-talk, idarəetmə kabelləri və modul birləşməsi ciddi mühəndislik maneəsidir.",
-      insight: "40–50 kubitlik tam vəziyyət vektoru artıq ən böyük klassik superkompüterlərin RAM tutumunu aşır."
+      catLabel: "İstifadə & Güc",
+      classical: "Hər yeni bit yaddaşı sadəcə +1 artırır; 50 kubitlik sistemi təqlid etməyə adi kompüterin RAM-ı çatmır.",
+      quantum: "Hər əlavə 1 kubit vəziyyət imkanını 2 DƏFƏ artırır (2ⁿ), amma yüzlərlə kubiti bir arada sakit saxlamaq çətindir.",
+      insight: "30 kubit ≈ 16 GB RAM (güclü noutbuk), 50 kubit isə 16 Petabayt RAM tələb edir!"
     },
     {
-      criterion: "9. Enerji",
+      criterion: "9. Enerji Sərfiyyatı",
       category: "scale",
-      catLabel: "Proqram & Miqyas",
-      classical: "Fərdi cihazlarda vatlarla, böyük superkompüter və AI data-mərkəzlərində isə onlarla Meqavat (MW) enerji sərfiyyatı.",
-      quantum: "Superkeçirici çipin özü mikrovatlarla işləsə də, kriogen soyutma və klassik nəzarət elektronikası sabit ~15–25 kVt tələb edir (bəzi ağır kvant məsələlərində eksponensial enerji qənaəti potensialı).",
-      insight: "Enerji üstünlüyü yalnız klassik superkompüterin həftələrlə/illərlə həll edə bilmədiyi xüsusi kvant problemlərində ortaya çıxır."
+      catLabel: "İstifadə & Güc",
+      classical: "Noutbukda az (30–60 Vt), amma nəhəng superkompüter mərkəzlərində çox böyük enerji (Meqavatlar) sərf edir.",
+      quantum: "Çipin özü az enerji işlətsə də, soyuducular sabit ~20 kVt işlədir; lakin çox ağır elmi hesablamalarda enerji qənaəti vəd edir.",
+      insight: "Adi superkompüterin aylarla işləyəcəyi molekulyar hesablamanı kvant prosessoru dəqiqələrdə bitirə bilər."
     }
   ],
 
   glossary: [
     {
+      term: "Bit",
+      en: "Classical Bit",
+      def: "Adi kompüterin ən kiçik məlumat vahidi. İşıq açarı kimi yalnız 0 (sönülü) və ya 1 (yanılı) ola bilər."
+    },
+    {
       term: "Kubit",
       en: "Qubit",
-      def: "Kvant informasiyasının əsas vahidi. İki-səviyyəli kvant sisteminin |0⟩ və |1⟩ baza vəziyyətlərinin kompleks superpozisiyası: |ψ⟩ = α|0⟩ + β|1⟩."
-    },
-    {
-      term: "Amplitud",
-      en: "Probability Amplitude",
-      def: "Kvant vəziyyətində hər baza vektorunun qarşısındakı kompleks əmsal (α, β ∈ ℂ). Onun modulunun kvadratı (|α|²) ölçmə ehtimalını verir, fazası isə interferensiyanı idarə edir."
-    },
-    {
-      term: "Oracle",
-      en: "Quantum Oracle",
-      def: "Alqoritmlərdə (məs. Qrover) hədəf elementi tanıyan və onun amplitudunun işarəsini (fazasını) çevirən «qara qutu» unitar kvant alt-dövrəsi."
-    },
-    {
-      term: "Koherentlik",
-      en: "Coherence (T₁, T₂)",
-      def: "Kubitlərin superpozisiya və nisbi faza münasibətlərini ətraf mühit səs-küyünə qarşı qoruya bildiyi müddət. Hesablama bu müddət bitmədən tamamlanmalıdır."
-    },
-    {
-      term: "Fidelity",
-      en: "Gate / State Fidelity",
-      def: "Real fiziki cihazda alınan kvant vəziyyətinin və ya qapı əməliyyatının ideal riyazi hədəfə nə qədər yaxın olduğunu ölçən göstərici (0 ilə 1 və ya 0%–100% arası)."
+      def: "Kvant kompüterinin əsas vahidi. Fırlanan qəpik kimi ölçülənə qədər 0 və 1-in hər ikisinin ehtimalını daşıya bilir."
     },
     {
       term: "Superpozisiya",
       en: "Superposition",
-      def: "Kvant sisteminin eyni anda bir neçə baza vəziyyətinin kompleks xətti kombinasiyasında olması xassəsi."
+      def: "Kubitin ölçmədən əvvəl 0 və 1 vəziyyətlərinin qarışığında olması halı. Ölçən kimi yalnız bir cavaba (0 və ya 1) düşür."
     },
     {
       term: "Dolaşıqlıq",
       en: "Entanglement",
-      def: "İki və ya daha çox kubitin elə korrelyasiyalı kvant vəziyyəti ki, birinin ölçülməsi digərinin statistikasını dərhal təyin edir (lakin işıqdan sürətli rabitə yaratmır)."
+      def: "İki kubitin bir cüt ayaqqabı kimi bir-birinə bağlı olması: birini ölçüb 0 görən kimi, o birinin də nəticəsi dərhal bəlli olur."
+    },
+    {
+      term: "İnterferensiya",
+      en: "Interference",
+      def: "Kvant dalğalarının üst-üstə düşərək doğru cavabın ehtimalını gücləndirməsi, yanlış cavabları isə söndürməsi."
     },
     {
       term: "Dekoherensiya",
       en: "Decoherence",
-      def: "İstilik, elektromaqnit radiasiya və digər mühit təsirləri nəticəsində kvant superpozisiyası və faza informasiyasının itirilməsi prosesi."
+      def: "Ətraf mühitin istiliyi və səs-küyü ucbatından kubitin kvant xassəsini itirməsi (isti otaqda buzun əriməsi kimi)."
     },
     {
-      term: "NISQ",
+      term: "Shots (Ölçmə sayı)",
+      en: "Measurement Shots",
+      def: "Kvant cavabı ehtimallı olduğu üçün eyni proqramın yüzlərlə dəfə (məsələn, 1024 dəfə) təkrar işlədilməsi."
+    },
+    {
+      term: "NISQ Dövrü",
       en: "Noisy Intermediate-Scale Quantum",
-      def: "Con Preskill tərəfindən adlandırılmış müasir dövr: 50–1000+ səs-küylü fiziki kubitə malik, tam xəta korreksiyası olmayan kvant prosessorları mərhələsi."
+      def: "Hazırda yaşadığımız mərhələ: 50–1000 kubitlik real kvant cihazları var, amma hələ səs-küylü və xətalıdırlar."
     },
     {
-      term: "Səth Kodu",
-      en: "Surface Code",
-      def: "2D kubit şəbəkəsində qonşu qarşılıqlı təsirlər və stabilizator ölçmələri ilə xətaları aşkar edən ən geniş yayılmış kvant xəta korreksiyası sxemi."
+      term: "PQC (Post-Kvant Şifrələmə)",
+      en: "Post-Quantum Cryptography",
+      def: "Adi kompüterlərdə işləyən, amma gələcəyin kvant kompüterlərinin belə sındıra bilməyəcəyi yeni təhlükəsizlik kilidləri (NIST 2024)."
     },
     {
-      term: "Məntiqi Kubit",
-      en: "Logical Qubit",
-      def: "Kvant xəta korreksiyası kodu vasitəsilə onlarla–minlərlə fiziki kubitin birləşdirilməsindən yaradılan, səs-küyə davamlı etibarlı virtual kubit."
-    },
-    {
-      term: "Post-Kvant Kriptoqrafiya",
-      en: "PQC (NIST 2024)",
-      def: "Klassik kompüterlərdə işləyən, lakin həm klassik, həm də kvant alqoritmlərinə (Şor) qarşı davamlı riyazi şifrələmə standartları (ML-KEM, ML-DSA, SLH-DSA)."
+      term: "Hibrid Hesablama",
+      en: "Hybrid CPU + QPU",
+      def: "Gündəlik işləri adi prosessorun (CPU), ən çətin elmi hissələri isə kvant prosessorunun (QPU) birlikdə görməsi."
     }
   ],
 
-  rawQiskitCode: `# Qiskit ilə 2-kubitlik Bell dolaşıq vəziyyətinin yaradılması və ölçülməsi
+  rawQiskitCode: `# Python (Qiskit) ilə 2 kubiti bir-birinə dolaşdırmaq (Bell vəziyyəti)
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
-# 1. 2 kvant kubiti və 2 klassik bitdən ibarət dövrə yaradılır
+# 1. 2 kubit və nəticəni yazmaq üçün 2 adi bit yaradırıq
 qc = QuantumCircuit(2, 2)
 
-# 2. q0 kubitinə Hadamard (H) qapısı: |00⟩ → (|00⟩ + |10⟩) / √2
+# 2. Birinci kubiti "fırlanan qəpik" (superpozisiya) halına gətiririk
 qc.h(0)
 
-# 3. CNOT qapısı (nəzarət: q0, hədəf: q1): |Φ+⟩ = (|00⟩ + |11⟩) / √2
+# 3. İki kubiti bir-birinə bağlayırıq (dolaşıqlıq - CNOT qapısı)
 qc.cx(0, 1)
 
-# 4. Kvant vəziyyətini klassik bitlərə ölç
+# 4. Kubitləri ölçüb nəticəni adi bitlərə yazırıq
 qc.measure([0, 1], [0, 1])
 
-# 5. Lokal kvant simulyatorunda 1024 dəfə icra et
+# 5. Proqramı simulyatorda 1024 dəfə sınaqdan keçiririk
 simulator = AerSimulator()
 job = simulator.run(qc, shots=1024)
 counts = job.result().get_counts()
 
-print("Bell vəziyyəti ölçmə nəticələri:", counts)`
+print("1024 ölçmənin nəticəsi:", counts)`
 };

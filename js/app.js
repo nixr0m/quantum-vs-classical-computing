@@ -10,7 +10,7 @@
   "use strict";
 
   const DATA = window.DECK_DATA;
-  const TOTAL_SECTIONS = 10;
+  let totalSections = 15;
   let currentIndex = 0;
   let viewMode = "deck"; // "deck" | "scroll"
 
@@ -19,6 +19,7 @@
   -------------------------------------------------------------------------- */
   function initNavigation() {
     const sections = Array.from(document.querySelectorAll(".slide-section"));
+    totalSections = sections.length || 1;
     const navItems = Array.from(document.querySelectorAll(".nav-item"));
     const prevBtn = document.getElementById("prevSlideBtn");
     const nextBtn = document.getElementById("nextSlideBtn");
@@ -39,7 +40,7 @@
     // Build bottom dot indicators
     if (deckDots) {
       deckDots.innerHTML = sections
-        .map((_, idx) => `<button class="deck-dot ${idx === 0 ? "active" : ""}" data-dot="${idx}" aria-label="Bölmə ${idx + 1}"></button>`)
+        .map((_, idx) => `<button class="deck-dot ${idx === 0 ? "active" : ""}" data-dot="${idx}" aria-label="Slayd ${idx + 1}"></button>`)
         .join("");
 
       deckDots.querySelectorAll(".deck-dot").forEach((dot) => {
@@ -63,22 +64,23 @@
 
     function updateActiveIndicators(idx) {
       currentIndex = idx;
-      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(TOTAL_SECTIONS).padStart(2, "0")}`;
+      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(totalSections).padStart(2, "0")}`;
       if (slideCounter) slideCounter.textContent = numStr;
       if (sidebarProgressText) sidebarProgressText.textContent = numStr;
-      if (sidebarProgressFill) sidebarProgressFill.style.width = `${((idx + 1) / TOTAL_SECTIONS) * 100}%`;
+      if (sidebarProgressFill) sidebarProgressFill.style.width = `${((idx + 1) / totalSections) * 100}%`;
 
       navItems.forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      navItems[idx]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       document.querySelectorAll(".deck-dot").forEach((dot, i) => dot.classList.toggle("active", i === idx));
 
       const isFirst = idx === 0;
-      const isLast = idx === TOTAL_SECTIONS - 1;
+      const isLast = idx === totalSections - 1;
       [prevBtn, bottomPrevBtn].forEach((b) => { if (b) b.disabled = isFirst; });
       [nextBtn, bottomNextBtn].forEach((b) => { if (b) b.disabled = isLast; });
     }
 
     function goToSection(idx, skipScroll) {
-      const clamped = Math.max(0, Math.min(TOTAL_SECTIONS - 1, idx));
+      const clamped = Math.max(0, Math.min(totalSections - 1, idx));
       sections.forEach((sec, i) => sec.classList.toggle("active", i === clamped));
       updateActiveIndicators(clamped);
       closeMobileMenu();
@@ -167,7 +169,7 @@
           <p>${item.summary}</p>
         </div>
         <div class="tl-detail-impact ${item.era}">
-          <span class="tl-impact-label">Elmi Təsiri və Əhəmiyyəti</span>
+          <span class="tl-impact-label">Niyə Vacibdir?</span>
           <p>${item.impact}</p>
         </div>
       `;
@@ -207,9 +209,9 @@
       });
 
       inspector.innerHTML = `
-        <span class="section-tag tag-classical">Seçilmiş Komponent</span>
+        <span class="section-tag tag-classical">Seçilmiş Hissə</span>
         <h4>${info.title}</h4>
-        <span class="vn-meta-pill">Gecikmə / Miqyas: ${info.latency}</span>
+        <span class="vn-meta-pill">Sürət: ${info.latency}</span>
         <p>${info.desc}</p>
       `;
     }
@@ -226,7 +228,7 @@
   -------------------------------------------------------------------------- */
   function renderQuantumGates() {
     const grid = document.getElementById("quantumGatesGrid");
-    if (!grid) return;
+    if (!grid || !DATA.quantumGates) return;
 
     grid.innerHTML = DATA.quantumGates
       .map(
@@ -249,7 +251,7 @@
   -------------------------------------------------------------------------- */
   function renderHardwarePlatforms() {
     const grid = document.getElementById("hardwareGrid");
-    if (!grid) return;
+    if (!grid || !DATA.hardwarePlatforms) return;
 
     grid.innerHTML = DATA.hardwarePlatforms
       .map(
@@ -425,12 +427,12 @@
 
         termText.classList.remove("terminal-idle");
         termText.textContent =
-          `Bell vəziyyəti ölçmə nəticələri: {'00': ${c00}, '11': ${c11}}\n` +
-          `# AerSimulator (shots=${shots}): |00⟩ = ${p00.toFixed(1)}%, |11⟩ = ${p11.toFixed(1)}% (|01⟩ və |10⟩ = 0.0%)`;
+          `1024 ölçmənin nəticəsi: {'00': ${c00}, '11': ${c11}}\n` +
+          `# Nəticə: |00⟩ = ${p00.toFixed(1)}%, |11⟩ = ${p11.toFixed(1)}% (|01⟩ və |10⟩ = 0%)`;
 
         if (runBadge) {
           runBadge.classList.add("active");
-          runBadge.textContent = `İcra #${runCount} · ${shots} shots · AerSimulator`;
+          runBadge.textContent = `Sınaq #${runCount} · ${shots} ölçmə`;
         }
 
         if (simResults) {
@@ -470,9 +472,8 @@
         }
 
         if (simSummary) {
-          const diffPct = Math.abs(p00 - 50).toFixed(1);
           simSummary.textContent =
-            `İcra #${runCount}: 1024 ölçmədən ${c00} dəfə |00⟩ (${p00.toFixed(1)}%) və ${c11} dəfə |11⟩ (${p11.toFixed(1)}%) alındı (nəzəri 50%-dən statistik sapma: ±${diffPct}%). Kvant dolaşıqlığı səbəbindən |01⟩ və |10⟩ nəticələri 0%-dir.`;
+            `Sınaq #${runCount}: 1024 ölçmədən ${c00} dəfə 00 (${p00.toFixed(1)}%) və ${c11} dəfə 11 (${p11.toFixed(1)}%) çıxdı. İki kubit bir-birinə bağlı (dolaşıq) olduğu üçün heç vaxt 01 və ya 10 çıxmır!`;
         }
       });
     }
@@ -510,14 +511,14 @@
               <td class="col-classical">${row.classical}</td>
               <td class="col-quantum">${row.quantum}</td>
               <td style="text-align:center;">
-                <button class="row-detail-btn" data-crit="${row.criterion}" title="Akademik qeydi göstər/gizlət">
+                <button class="row-detail-btn" data-crit="${row.criterion}" title="Qısa izahı göstər/gizlət">
                   ${isOpen ? "−" : "+"}
                 </button>
               </td>
             </tr>
             ${
               isOpen
-                ? `<tr class="insight-row"><td colspan="4"><strong>Elmi Qeyd:</strong> ${row.insight}</td></tr>`
+                ? `<tr class="insight-row"><td colspan="4"><strong>Qısa İzah:</strong> ${row.insight}</td></tr>`
                 : ""
             }`;
         })

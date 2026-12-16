@@ -3,18 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kvant və Klassik Hesablama Sistemlərinin Müqayisəli Təhlili | BMU — İlkin Əliyev, Heydərli Murad, Yusif Ələkbərzadə</title>
-  <meta name="description" content="Bakı Mühəndislik Universiteti (BMU) Kompüter mühəndisliyi 1-ci kurs sərbəst işi: Kvant hesablama və klassik hesablama sistemlərinin müqayisəli təhlili." />
+  <title>Kvant və Klassik Hesablama Sistemləri | BMU — Yusif Ələkbərzadə, İlkin Əliyev, Heydərli Murad</title>
+  <meta name="description" content="Bakı Mühəndislik Universiteti (BMU) Kompüter mühəndisliyi 1-ci kurs sərbəst işi: Kvant və klassik hesablama sistemlərinin sadə və interaktiv müqayisəsi." />
 
-  <!-- Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono (supports Azerbaijani Latin diacritics) -->
+  <!-- Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono (Azərbaycan hərfləri tam dəstəklənir) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- KaTeX CSS & JS (with graceful offline fallback in app.js) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -30,7 +25,7 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
   <!-- Fixed Side Navigation Menu -->
-  <aside class="sidebar" id="sidebar" aria-label="Bölmə naviqasiyası">
+  <aside class="sidebar" id="sidebar" aria-label="Slayd naviqasiyası">
     <div class="sidebar-header">
       <div class="brand-emblem" aria-hidden="true">
         <span class="emblem-bit">0|1</span>
@@ -39,61 +34,81 @@
       </div>
       <div class="brand-text">
         <span class="brand-univ">BMU · Kompüter Mühəndisliyi</span>
-        <strong class="brand-title">Mövzu 25 · Təqdimat</strong>
+        <strong class="brand-title">Mövzu 25 · 15 Slayd</strong>
       </div>
       <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Menyunu bağla">✕</button>
     </div>
 
     <div class="progress-wrapper" aria-label="Təqdimat irəliləyişi">
       <div class="progress-meta">
-        <span>İrəliləyiş</span>
-        <span id="sidebarProgressText">01 / 10</span>
+        <span>Slayd</span>
+        <span id="sidebarProgressText">01 / 15</span>
       </div>
       <div class="progress-track">
-        <div class="progress-fill" id="sidebarProgressFill" style="width: 10%;"></div>
+        <div class="progress-fill" id="sidebarProgressFill" style="width: 6.67%;"></div>
       </div>
     </div>
 
     <nav class="sidebar-nav" id="sidebarNav">
       <button class="nav-item active" data-section="0">
         <span class="nav-num">01</span>
-        <span class="nav-label">Giriş və Tarixi Xronologiya</span>
+        <span class="nav-label">Giriş və Əsas Fikir</span>
       </button>
       <button class="nav-item" data-section="1">
         <span class="nav-num">02</span>
-        <span class="nav-label">Klassik Hesablama &amp; Qapılar</span>
+        <span class="nav-label">Hesablamanın Qısa Tarixi</span>
       </button>
       <button class="nav-item" data-section="2">
         <span class="nav-num">03</span>
-        <span class="nav-label">Kubit &amp; Bloch Sferası</span>
+        <span class="nav-label">Klassik Kompüter Necə İşləyir?</span>
       </button>
       <button class="nav-item" data-section="3">
         <span class="nav-num">04</span>
-        <span class="nav-label">Kvant Hadisələri &amp; Bell Lab</span>
+        <span class="nav-label">Klassik Məntiq Qapıları Labı</span>
       </button>
       <button class="nav-item" data-section="4">
         <span class="nav-num">05</span>
-        <span class="nav-label">Fiziki Reallaşdırma</span>
+        <span class="nav-label">Bit vs Kubit · Superpozisiya</span>
       </button>
       <button class="nav-item" data-section="5">
         <span class="nav-num">06</span>
-        <span class="nav-label">Alqoritmlər &amp; Qrover Lab</span>
+        <span class="nav-label">Kubit Sınağı (Bloch Kürəsi)</span>
       </button>
       <button class="nav-item" data-section="6">
         <span class="nav-num">07</span>
-        <span class="nav-label">Praktiki Kod (Qiskit)</span>
+        <span class="nav-label">2ⁿ Gücü və Yaddaş Kalkulyatoru</span>
       </button>
       <button class="nav-item" data-section="7">
         <span class="nav-num">08</span>
-        <span class="nav-label">9 Meyarlı Müqayisə Cədvəli</span>
+        <span class="nav-label">Dolaşıqlıq: Bir Cüt Ayaqqabı</span>
       </button>
       <button class="nav-item" data-section="8">
         <span class="nav-num">09</span>
-        <span class="nav-label">Tətbiqlər, PQC &amp; NISQ</span>
+        <span class="nav-label">Bell Dolaşıqlığı Sınaq Labı</span>
       </button>
       <button class="nav-item" data-section="9">
         <span class="nav-num">10</span>
-        <span class="nav-label">Nəticə, Lüğət &amp; Ədəbiyyat</span>
+        <span class="nav-label">Kvant Alqoritmləri (Şor &amp; Qrover)</span>
+      </button>
+      <button class="nav-item" data-section="10">
+        <span class="nav-num">11</span>
+        <span class="nav-label">Qrover Yarışı: 10,000 Səhifə</span>
+      </button>
+      <button class="nav-item" data-section="11">
+        <span class="nav-num">12</span>
+        <span class="nav-label">Kvant Kodu (Canlı Qiskit)</span>
+      </button>
+      <button class="nav-item" data-section="12">
+        <span class="nav-num">13</span>
+        <span class="nav-label">Cihazlar və Çətinliklər</span>
+      </button>
+      <button class="nav-item" data-section="13">
+        <span class="nav-num">14</span>
+        <span class="nav-label">Klassik vs Kvant Müqayisəsi</span>
+      </button>
+      <button class="nav-item" data-section="14">
+        <span class="nav-num">15</span>
+        <span class="nav-label">Gələcək, Yekun və Lüğət</span>
       </button>
     </nav>
 
@@ -102,15 +117,15 @@
         <kbd>←</kbd> <kbd>→</kbd> <span>Slaydlar arası keçid</span>
       </div>
       <div class="student-mini">
-        <span>Tələbələr: <strong>İlkin Əliyev, Heydərli Murad, Yusif Ələkbərzadə</strong></span>
-        <span class="mini-sub">I kurs · Sərbəst İş</span>
+        <span>Komanda: <strong>Yusif Ələkbərzadə, İlkin Əliyev, Heydərli Murad</strong></span>
+        <span class="mini-sub">BMU · I kurs · Sərbəst İş</span>
       </div>
     </div>
   </aside>
 
   <!-- Main Workspace -->
   <div class="app-shell">
-    <!-- Persistent Academic Topbar -->
+    <!-- Persistent Topbar -->
     <header class="topbar">
       <div class="topbar-left">
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Naviqasiya menyusunu aç">
@@ -123,9 +138,9 @@
         <div class="topbar-meta">
           <span class="meta-chip meta-course">Fənn: İnformatika və kompüter mühəndisliyi</span>
           <span class="meta-divider">|</span>
-          <span class="meta-chip meta-topic">Mövzu: 25. Kvant hesablama və klassik hesablama sistemlərinin müqayisəli təhlili</span>
+          <span class="meta-chip meta-topic">Mövzu 25: Kvant və Klassik Hesablama</span>
           <span class="meta-divider">|</span>
-          <span class="meta-chip meta-student">Tələbələr: <strong>İlkin Əliyev, Heydərli Murad, Yusif Ələkbərzadə</strong></span>
+          <span class="meta-chip meta-student">Tələbələr: <strong>Yusif Ələkbərzadə, İlkin Əliyev, Heydərli Murad</strong></span>
         </div>
       </div>
 
@@ -135,9 +150,9 @@
           <span id="viewModeLabel">Slayd Rejimi</span>
         </button>
         <div class="deck-nav-group" id="deckNavGroup">
-          <button class="nav-arrow-btn" id="prevSlideBtn" aria-label="Əvvəlki bölmə" title="Əvvəlki (Sol ox)">←</button>
-          <span class="slide-counter" id="slideCounter">01 / 10</span>
-          <button class="nav-arrow-btn" id="nextSlideBtn" aria-label="Növbəti bölmə" title="Növbəti (Sağ ox)">→</button>
+          <button class="nav-arrow-btn" id="prevSlideBtn" aria-label="Əvvəlki slayd" title="Əvvəlki (Sol ox)">←</button>
+          <span class="slide-counter" id="slideCounter">01 / 15</span>
+          <button class="nav-arrow-btn" id="nextSlideBtn" aria-label="Növbəti slayd" title="Növbəti (Sağ ox)">→</button>
         </div>
       </div>
     </header>
@@ -146,20 +161,19 @@
     <main class="deck-container" id="deckContainer">
 
       <!-- =====================================================================
-           SECTION 1: GİRİŞ VƏ İNTERAKTİV TARİXİ XRONOLOGİYA
+           SLAYD 01: GİRİŞ VƏ ƏSAS FİKİR
       ===================================================================== -->
       <section class="slide-section active" id="section-0" data-index="0">
-        <!-- Academic Cover Header Block -->
         <div class="academic-banner">
           <div class="academic-banner-top">
             <span class="univ-badge">Bakı Mühəndislik Universiteti (BMU) · Kompüter Mühəndisliyi · I Kurs</span>
             <span class="topic-pill">Sərbəst İş · Mövzu № 25</span>
           </div>
           <h1 class="hero-title">
-            <span class="text-quantum">Kvant Hesablama</span> və <span class="text-classical">Klassik Hesablama</span> Sistemlərinin Müqayisəli Təhlili
+            <span class="text-quantum">Kvant Hesablama</span> və <span class="text-classical">Klassik Hesablama</span> Sistemlərinin Müqayisəsi
           </h1>
           <p class="hero-subtitle">
-            Deterministik yarımkeçirici məntiqindən kvant mexanikası prinsiplərinə əsaslanan informasiya emalına qədər: arxitektura, riyazi əsaslar, alqoritmlər, kibertəhlükəsizlik və hibrid gələcək.
+            Adi kompüterlərimiz necə işləyir, kvant kompüterləri niyə tam fərqlidir və gələcəkdə bu iki texnologiya necə birgə çalışacaq? — Sadə izahlar, real həyat bənzətmələri və canlı sınaqlarla.
           </p>
           <div class="academic-info-grid">
             <div class="academic-info-item">
@@ -168,40 +182,66 @@
             </div>
             <div class="academic-info-item">
               <span class="info-label">Mövzu</span>
-              <span class="info-value">25. Kvant hesablama və klassik hesablama sistemlərinin müqayisəli təhlili</span>
+              <span class="info-value">25. Kvant və klassik hesablama sistemlərinin müqayisəli təhlili</span>
             </div>
             <div class="academic-info-item">
-              <span class="info-label">Tələbələr</span>
-              <span class="info-value">İlkin Əliyev, Heydərli Murad, Yusif Ələkbərzadə (BMU, I kurs)</span>
+              <span class="info-label">Komanda Üzvləri</span>
+              <span class="info-value">Yusif Ələkbərzadə, İlkin Əliyev, Heydərli Murad</span>
             </div>
           </div>
         </div>
 
-        <!-- Core Thesis Card -->
         <div class="thesis-card">
           <div class="thesis-icon" aria-hidden="true">⚛️ + 💻</div>
           <div class="thesis-body">
-            <div class="thesis-eyebrow">Əsas Elmi Tezis</div>
-            <h2>Kvant kompüterləri klassik kompüterlərin tam əvəzi deyil — onların strateji tamamlayıcısıdır</h2>
+            <div class="thesis-eyebrow">Əsas Mesaj</div>
+            <h2>Kvant kompüteri adi kompüteri əvəz etmir — ona güclü köməkçi olur!</h2>
             <p>
-              Klassik sistemlər (CPU/GPU) deterministik idarəetmə, mətn və verilənlər bazalarının emalı, qrafika və gündəlik tətbiqlərdə misilsiz effektivliyə malikdir. Kvant prosessorları (QPU) isə yalnız <strong>kvant mexanikasının interferensiya və dolaşıqlıq xassələrindən faydalanan xüsusi problemlərdə</strong> (molekulyar simulyasiya, tam ədədlərin faktorizasiyası, bəzi struktur optimallaşdırmaları) klassik sistemlərin aşa bilmədiyi hesablama səddini keçmək üçün <em>hibrid sürətləndirici (co-processor)</em> kimi çalışır.
+              Gündəlik işlər (video izləmək, oyun, yazı, proqramlar) üçün adi kompüterlər ən sürətli və ən ucuz seçimdir. Kvant kompüterləri isə adi kompüterlərin illərlə həll edə bilmədiyi <strong>xüsusi çətin tapşırıqlarda</strong> (yeni dərman kəşfi, böyük şifrələr, mürəkkəb axtarışlar) işə düşən xüsusi sürətləndiricidir.
             </p>
           </div>
         </div>
 
-        <!-- Interactive Historical Timeline -->
+        <div class="grid-3">
+          <div class="info-card accent-classical">
+            <div class="card-kicker">1-ci Hissə</div>
+            <h3>Klassik Kompüterlər</h3>
+            <p>0 və 1 açarları, prosessorun quruluşu və canlı məntiq qapıları sınağı.</p>
+          </div>
+          <div class="info-card accent-quantum">
+            <div class="card-kicker">2-ci Hissə</div>
+            <h3>Kvant Dünyası</h3>
+            <p>Kubit, fırlanan qəpik (superpozisiya), bir cüt ayaqqabı (dolaşıqlıq) və canlı laboratoriyalar.</p>
+          </div>
+          <div class="info-card accent-classical">
+            <div class="card-kicker">3-cü Hissə</div>
+            <h3>Alqoritmlər və Gələcək</h3>
+            <p>10,000 səhifəlik kitab yarışı, canlı Python (Qiskit) kodu, cihazlar və böyük müqayisə.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLAYD 02: HESABLAMANIN QISA TARİXİ (İNTERAKTİV XRONOLOGİYA)
+      ===================================================================== -->
+      <section class="slide-section" id="section-1" data-index="1">
+        <div class="section-heading">
+          <span class="section-tag">Slayd 02 · Qısa Tarix</span>
+          <h2>Adi Kompüterdən Kvant Çipinə: 7 Əsas Dönüş Nöqtəsi</h2>
+          <p>Kompüter elmi 90 ildən az müddətdə kağız üzərindəki ideyadan kosmosdan soyuq kvant prosessorlarına qədər necə inkişaf etdi?</p>
+        </div>
+
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <span class="section-tag">Bölmə 01 · İnteraktiv Xronologiya</span>
-              <h3>Hesablama Elminin Təkamül Xronologiyası (1936 – 2019)</h3>
+              <span class="section-tag">İnteraktiv Xronologiya (1936 – 2019)</span>
+              <h3>Mərhələlərin üzərinə klikləyib qısa hekayəsini oxuyun</h3>
             </div>
             <div class="legend-inline">
               <span class="legend-dot classical"></span> Klassik Mərhələ
               <span class="legend-dot quantum"></span> Kvant Mərhələsi
             </div>
           </div>
-          <p class="panel-desc">Hər bir tarixi mərhələnin elmi əhəmiyyətini və hesablama paradiqmasına təsirini görmək üçün kartların üzərinə klikləyin.</p>
 
           <div class="timeline-track" id="timelineTrack" role="tablist" aria-label="Tarixi mərhələlər">
             <!-- Populated dynamically from data.js -->
@@ -211,85 +251,93 @@
             <!-- Populated dynamically from data.js -->
           </div>
         </div>
+
+        <div class="analogy-card analogy-quantum">
+          <div class="analogy-emoji" aria-hidden="true">🚀</div>
+          <div class="analogy-body">
+            <span class="analogy-kicker">Sadə Müqayisə</span>
+            <h4>Kvant kompüterləri bu gün haradadır?</h4>
+            <p>Hazırda kvant kompüterləri 1950-ci illərin otaq boyda ilk adi kompüterləri mərhələsindədir — hələ böyük, bahalı və laboratoriyadadırlar, amma çox sürətlə inkişaf edirlər.</p>
+          </div>
+        </div>
       </section>
 
       <!-- =====================================================================
-           SECTION 2: KLASSİK HESABLAMA VƏ İNTERAKTİV MƏNTİQ QAPILARI
+           SLAYD 03: KLASSİK KOMPÜTER NECƏ İŞLƏYİR? (FON NEYMAN)
       ===================================================================== -->
-      <section class="slide-section" id="section-1" data-index="1">
+      <section class="slide-section" id="section-2" data-index="2">
         <div class="section-heading">
-          <span class="section-tag tag-classical">Bölmə 02 · Klassik Hesablama Paradiqması</span>
-          <h2>Klassik Hesablama, Fon Neyman Arxitekturası və Məntiq Qapıları</h2>
-          <p>Klassik kompüterlər informasiyanı ikili gərginlik səviyyələri (bitlər) şəklində təmsil edir və milyardlarla yarımkeçirici tranzistor vasitəsilə deterministik Bul cəbri əməliyyatlarını yerinə yetirir.</p>
+          <span class="section-tag tag-classical">Slayd 03 · Klassik Hesablama</span>
+          <h2>Klassik Kompüter Necə İşləyir?</h2>
+          <p>Telefon, noutbuk və serverlərin hamısı eyni sadə qayda ilə işləyir: bütün məlumatlar <strong>0</strong> və <strong>1</strong> siqnallarına çevrilir.</p>
         </div>
 
-        <!-- Core Fundamentals Trio -->
         <div class="grid-3">
           <div class="info-card accent-classical">
-            <div class="card-kicker">01 · İnformasiya Vahidi</div>
+            <div class="card-kicker">💡 İşıq Açarı</div>
             <h3>Bit və Bayt</h3>
-            <p><strong>Bit</strong> (Binary Digit) yalnız iki diskret vəziyyətdən birini alır: <code>0</code> (aşağı gərginlik) və ya <code>1</code> (yüksək gərginlik). <strong>1 Bayt = 8 bit</strong> olub, \(2^8 = 256\) müxtəlif klassik kombinasiyanı (yalnız birini eyni anda) saxlaya bilir.</p>
+            <p><strong>Bit</strong> sadəcə bir açar kimidir: ya <code>0</code> (sönülü), ya da <code>1</code> (yanılı). 8 bit birləşib <strong>1 Bayt</strong> yaradır — məsələn, klaviaturadakı 1 hərf təxminən 1 baytdır.</p>
           </div>
           <div class="info-card accent-classical">
-            <div class="card-kicker">02 · Fiziki Əsas</div>
-            <h3>CMOS Tranzistorlar</h3>
-            <p>Müasir prosessorlar nanometr ölçülü (2–5 nm) sahə tranzistorlarından ibarət elektron açarlardır. Lakin atom miqyasına yaxınlaşdıqca <strong>kvant tunellənməsi</strong> və istilik yayılması Mur qanununun fiziki sərhədinə çevrilir.</p>
+            <div class="card-kicker">⚡ Milyardlarla Açar</div>
+            <h3>Tranzistorlar</h3>
+            <p>Müasir prosessorun içində milyardlarla gözəgörünməz elektron açar (tranzistor) var. Onlar saniyədə milyard dəfə açılıb-bağlanaraq hesablamaları görür.</p>
           </div>
           <div class="info-card accent-classical">
-            <div class="card-kicker">03 · Riyazi Model</div>
-            <h3>Bul Cəbri &amp; Determinizm</h3>
-            <p>Eyni girişlər hər zaman 100% eyni çıxışı verir. Bütün mürəkkəb proqramlar (əməliyyat sistemləri, süni intellekt, oyunlar) elementar məntiq qapılarının ardıcıl və paralel kombinasiyasına çevrilir.</p>
+            <div class="card-kicker">🎯 Dəqiqlik</div>
+            <h3>Həmişə Eyni Cavab</h3>
+            <p>Klassik kompüterdə təsadüfilik yoxdur: <code>2 + 2</code> sualını milyon dəfə versəniz, milyon dəfə də 100% <code>4</code> cavabını alacaqsınız.</p>
           </div>
         </div>
 
-        <!-- Von Neumann Interactive Block Diagram -->
+        <!-- Interactive Von Neumann Diagram -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <span class="section-tag tag-classical">Vizual Blok-Sxem</span>
-              <h3>Fon Neyman (Von Neumann) Arxitekturası</h3>
+              <span class="section-tag tag-classical">İnteraktiv Sxem · «Mətbəx / Ofis» Bənzətməsi</span>
+              <h3>Kompüterin Daxili Quruluşu (Fon Neyman Arxitekturası)</h3>
             </div>
-            <span class="hint-pill">İzahı görmək üçün istənilən bloka klikləyin</span>
+            <span class="hint-pill">İzahı görmək üçün hər hansı qutuya klikləyin</span>
           </div>
 
           <div class="vn-layout">
             <div class="vn-diagram" id="vnDiagram">
               <div class="vn-cpu-box">
-                <div class="vn-group-title">CPU (Mərkəzi Prosessor)</div>
+                <div class="vn-group-title">CPU (Kompüterin Beyni)</div>
                 <div class="vn-cpu-inner">
                   <button class="vn-node active" data-vn="cu">
                     <span class="vn-node-abbr">CU</span>
-                    <span class="vn-node-name">İdarəetmə Qurğusu</span>
+                    <span class="vn-node-name">İdarəedən (Rəhbər)</span>
                   </button>
                   <button class="vn-node" data-vn="alu">
                     <span class="vn-node-abbr">ALU</span>
-                    <span class="vn-node-name">Hesab-Məntiq Qurğusu</span>
+                    <span class="vn-node-name">Hesablayan (Usta)</span>
                   </button>
                   <button class="vn-node" data-vn="reg">
                     <span class="vn-node-abbr">REG</span>
-                    <span class="vn-node-name">Registrlər</span>
+                    <span class="vn-node-name">Qeyd Kağızı</span>
                   </button>
                 </div>
               </div>
 
               <div class="vn-bus-bar" aria-hidden="true">
-                <span>⇄ Verilənlər, Ünvan və İdarəetmə Şini (System Bus) ⇄</span>
+                <span>⇄ Məlumat Yolları (Elektrik Siqnalları) ⇄</span>
               </div>
 
               <div class="vn-mem-row">
                 <button class="vn-node mem-node" data-vn="cache">
-                  <span class="vn-node-abbr">Keş (L1–L3)</span>
-                  <span class="vn-node-name">~1–10 ns · SRAM</span>
+                  <span class="vn-node-abbr">Keş (Cache)</span>
+                  <span class="vn-node-name">İş Masası · Ən Sürətli</span>
                 </button>
                 <div class="vn-arrow" aria-hidden="true">⇄</div>
                 <button class="vn-node mem-node" data-vn="ram">
                   <span class="vn-node-abbr">RAM</span>
-                  <span class="vn-node-name">~50–100 ns · DRAM</span>
+                  <span class="vn-node-name">Açıq Rəf · Müvəqqəti</span>
                 </button>
                 <div class="vn-arrow" aria-hidden="true">⇄</div>
                 <button class="vn-node mem-node" data-vn="ssd">
-                  <span class="vn-node-abbr">SSD / NVMe</span>
-                  <span class="vn-node-name">~50 µs · Daimi Yaddaş</span>
+                  <span class="vn-node-abbr">SSD / Disk</span>
+                  <span class="vn-node-name">Böyük Anbar · Daimi</span>
                 </button>
               </div>
             </div>
@@ -299,25 +347,34 @@
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Interactive Logic Gates Simulator -->
+      <!-- =====================================================================
+           SLAYD 04: KLASSİK MƏNTİQ QAPILARI SINAQ LABI
+      ===================================================================== -->
+      <section class="slide-section" id="section-3" data-index="3">
+        <div class="section-heading">
+          <span class="section-tag tag-classical">Slayd 04 · İnteraktiv Sınaq</span>
+          <h2>Klassik Məntiq Qapıları: Kompüter Necə Qərar Verir?</h2>
+          <p>Oyunlar, mesajlaşma və hesablamaların hamısı sadə <strong>məntiq qapılarından</strong> qurulur. Aşağıda A və B düymələrini dəyişib çıxışları canlı yoxlayın!</p>
+        </div>
+
         <div class="panel-card sim-card classical-border">
           <div class="panel-header">
             <div>
               <span class="section-tag tag-classical">İnteraktiv Simulyator</span>
-              <h3>Klassik Məntiq Qapıları Labı (AND · OR · XOR · NAND)</h3>
+              <h3>Məntiq Qapıları Labı (AND · OR · XOR · NAND)</h3>
             </div>
-            <div class="universal-badge">★ NAND — Universal Qapı</div>
+            <div class="universal-badge">★ NAND — «Lego» Qapısı (Universal)</div>
           </div>
 
           <div class="logic-sim-grid">
-            <!-- Inputs Panel -->
             <div class="logic-inputs-panel">
-              <h4>Giriş Siqnalları</h4>
+              <h4>Giriş Açarları (Klikləyin)</h4>
               <div class="input-switch-row">
                 <div class="switch-info">
-                  <span class="switch-label">Giriş A</span>
-                  <span class="switch-voltage" id="voltageA">0 V (LOW)</span>
+                  <span class="switch-label">Açar A</span>
+                  <span class="switch-voltage" id="voltageA">0 V (Bağlı · 0)</span>
                 </div>
                 <button class="bit-toggle" id="toggleA" data-state="0" aria-pressed="false">
                   <span class="bit-val">0</span>
@@ -326,8 +383,8 @@
 
               <div class="input-switch-row">
                 <div class="switch-info">
-                  <span class="switch-label">Giriş B</span>
-                  <span class="switch-voltage" id="voltageB">0 V (LOW)</span>
+                  <span class="switch-label">Açar B</span>
+                  <span class="switch-voltage" id="voltageB">0 V (Bağlı · 0)</span>
                 </div>
                 <button class="bit-toggle" id="toggleB" data-state="0" aria-pressed="false">
                   <span class="bit-val">0</span>
@@ -335,16 +392,15 @@
               </div>
 
               <div class="nand-note">
-                <strong>Funksional Tamlıq (Universal Qapı):</strong> Yalnız <strong>NAND</strong> qapılarının kombinasiyası ilə <code>NOT</code> (\(A \text{ NAND } A\)), <code>AND</code>, <code>OR</code>, <code>XOR</code> və bütün prosessor arxitekturası qurula bilər. Buna görə mikroçip istehsalında NAND qapısı fundamental tikinti blokudur.
+                <strong>Maraqlı fakt (NAND):</strong> Lego parçaları kimi, təkcə <strong>NAND</strong> qapılarını bir-birinə qoşmaqla digər bütün qapıları və hətta bütöv bir kompüter prosessorunu qurmaq mümkündür!
               </div>
             </div>
 
-            <!-- Gates Output Grid -->
             <div class="logic-gates-grid" id="logicGatesGrid">
               <div class="gate-box" data-gate="AND">
                 <div class="gate-top">
-                  <span class="gate-name">AND</span>
-                  <span class="gate-formula">\(A \cdot B\)</span>
+                  <span class="gate-name">AND (VƏ)</span>
+                  <span class="gate-formula">A və B</span>
                 </div>
                 <svg class="gate-svg" viewBox="0 0 120 60" aria-hidden="true">
                   <line x1="6" y1="18" x2="34" y2="18" class="wire wire-a"/>
@@ -353,15 +409,15 @@
                   <line x1="82" y1="30" x2="114" y2="30" class="wire wire-out"/>
                 </svg>
                 <div class="gate-output-row">
-                  <span class="gate-desc">Hər ikisi 1 olduqda 1</span>
+                  <span class="gate-desc">Yalnız ikisi də 1 olanda 1</span>
                   <span class="led-pill" id="outAND">0</span>
                 </div>
               </div>
 
               <div class="gate-box" data-gate="OR">
                 <div class="gate-top">
-                  <span class="gate-name">OR</span>
-                  <span class="gate-formula">\(A + B\)</span>
+                  <span class="gate-name">OR (VƏ YA)</span>
+                  <span class="gate-formula">A ya B</span>
                 </div>
                 <svg class="gate-svg" viewBox="0 0 120 60" aria-hidden="true">
                   <line x1="6" y1="18" x2="38" y2="18" class="wire wire-a"/>
@@ -370,15 +426,15 @@
                   <line x1="86" y1="30" x2="114" y2="30" class="wire wire-out"/>
                 </svg>
                 <div class="gate-output-row">
-                  <span class="gate-desc">Ən azı biri 1 olduqda 1</span>
+                  <span class="gate-desc">Ən azı biri 1 olanda 1</span>
                   <span class="led-pill" id="outOR">0</span>
                 </div>
               </div>
 
               <div class="gate-box" data-gate="XOR">
                 <div class="gate-top">
-                  <span class="gate-name">XOR</span>
-                  <span class="gate-formula">\(A \oplus B\)</span>
+                  <span class="gate-name">XOR (FƏRQLİ)</span>
+                  <span class="gate-formula">A ≠ B</span>
                 </div>
                 <svg class="gate-svg" viewBox="0 0 120 60" aria-hidden="true">
                   <line x1="6" y1="18" x2="35" y2="18" class="wire wire-a"/>
@@ -388,7 +444,7 @@
                   <line x1="86" y1="30" x2="114" y2="30" class="wire wire-out"/>
                 </svg>
                 <div class="gate-output-row">
-                  <span class="gate-desc">Girişlər fərqli olduqda 1</span>
+                  <span class="gate-desc">Açarlar fərqli olanda 1</span>
                   <span class="led-pill" id="outXOR">0</span>
                 </div>
               </div>
@@ -396,7 +452,7 @@
               <div class="gate-box universal-highlight" data-gate="NAND">
                 <div class="gate-top">
                   <span class="gate-name">NAND <small>(Universal)</small></span>
-                  <span class="gate-formula">\(\overline{A \cdot B}\)</span>
+                  <span class="gate-formula">AND əksi</span>
                 </div>
                 <svg class="gate-svg" viewBox="0 0 120 60" aria-hidden="true">
                   <line x1="6" y1="18" x2="30" y2="18" class="wire wire-a"/>
@@ -406,14 +462,13 @@
                   <line x1="88" y1="30" x2="114" y2="30" class="wire wire-out"/>
                 </svg>
                 <div class="gate-output-row">
-                  <span class="gate-desc">AND çıxışının inkarı</span>
+                  <span class="gate-desc">AND cavabının tərsi</span>
                   <span class="led-pill" id="outNAND">1</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Truth Table synced with current A, B -->
           <div class="truth-table-wrap">
             <table class="mini-table" id="truthTable">
               <thead>
@@ -438,43 +493,81 @@
       </section>
 
       <!-- =====================================================================
-           SECTION 3: KUBİT VƏ İNTERAKTİV BLOCH SFERASI / AMPLİTUD KALKULYATORU
+           SLAYD 05: BİTDƏN KUBİTƏ — SUPERPOZİSİYA («FIRLANAN QƏPİK»)
       ===================================================================== -->
-      <section class="slide-section" id="section-2" data-index="2">
+      <section class="slide-section" id="section-4" data-index="4">
         <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 03 · Kvant İnformasiyasının Riyazi Əsası</span>
-          <h2>Kubit, Bloch Sferası və Eksponensial Vəziyyət Fəzası</h2>
-          <p>Kubit kompleks Hilbert fəzasında vahid uzunluqlu vektordur. O, baza vəziyyətlərinin kompleks amplitudlu xətti kombinasiyasında ola bilir və ölçmə ehtimalları Born qaydası ilə müəyyən edilir.</p>
+          <span class="section-tag tag-quantum">Slayd 05 · Kvant Dünyasına Giriş</span>
+          <h2>Bit vs Kubit: Superpozisiya Nədir?</h2>
+          <p>Kvant kompüterinin ən böyük fərqi məlumatı saxlayan kiçik hissəcikdə — <strong>Kubit</strong>də gizlənir.</p>
         </div>
 
-        <!-- Key Mathematical Formulas -->
-        <div class="formula-banner">
-          <div class="formula-item">
-            <span class="formula-label">Kubit Vəziyyəti</span>
-            <div class="formula-math">$$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$$</div>
+        <div class="vs-grid">
+          <div class="vs-card vs-classical">
+            <div class="vs-badge">🪙 Masa Üstündə Duran Qəpik</div>
+            <h4>Klassik Bit (0 və ya 1)</h4>
+            <ul class="clean-list">
+              <li>Qəpik masada dayanıbsa, ya <strong>xəritə (0)</strong>, ya da <strong>rəqəm (1)</strong> tərəfi üstədir.</li>
+              <li>Eyni anda iki tərəfdə ola bilməz.</li>
+              <li>Sadə, sabit və 100% aydındır.</li>
+            </ul>
           </div>
-          <div class="formula-item">
-            <span class="formula-label">Born Normallaşdırma Şərti</span>
-            <div class="formula-math">$$|\alpha|^2 + |\beta|^2 = 1$$</div>
-          </div>
-          <div class="formula-item">
-            <span class="formula-label">Bloch Parametrizasiyası</span>
-            <div class="formula-math">$$|\psi\rangle = \cos\!\left(\frac{\theta}{2}\right)|0\rangle + e^{i\phi}\sin\!\left(\frac{\theta}{2}\right)|1\rangle$$</div>
+
+          <div class="vs-divider" aria-hidden="true">VS</div>
+
+          <div class="vs-card vs-quantum">
+            <div class="vs-badge">🌀 Havada Fırlanan Qəpik</div>
+            <h4>Kubit (Superpozisiya)</h4>
+            <ul class="clean-list">
+              <li>Qəpik sürətlə fırlanarkən ona baxıb «xəritədir, yoxsa rəqəm?» demək olmur — <strong>hər ikisinin ehtimalını</strong> eyni anda daşıyır!</li>
+              <li>Bu qarışıq hala <strong>Superpozisiya</strong> deyilir.</li>
+              <li>Əlinizi üstünə qoyub saxlayanda (ölçəndə) yalnız <strong>bir üzü (0 və ya 1)</strong> çıxır.</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Interactive Bloch Sphere Simulator -->
+        <div class="grid-2">
+          <div class="analogy-card analogy-quantum">
+            <div class="analogy-emoji" aria-hidden="true">🌊</div>
+            <div class="analogy-body">
+              <span class="analogy-kicker">Bənzətmə · İnterferensiya</span>
+              <h4>Su Dalğaları Kimi Cavab Seçmək</h4>
+              <p>Kvant kompüteri səhv cavabların dalğalarını bir-biri ilə toqquşdurub <strong>söndürür</strong>, doğru cavabın dalğasını isə <strong>gücləndirir</strong> — səs-küy ləğvedən qulaqlıqların iş prinsipi kimi!</p>
+            </div>
+          </div>
+
+          <div class="analogy-card analogy-classical">
+            <div class="analogy-emoji" aria-hidden="true">👁️</div>
+            <div class="analogy-body">
+              <span class="analogy-kicker">Vacib Qayda · Ölçmə</span>
+              <h4>Baxan Kimi Qəpik Dayanır</h4>
+              <p>Kubitə baxdığımız (ölçdüyümüz) an fırlanma dayanır və bizə adi <strong>0</strong> ya da <strong>1</strong> verir. Buna görə etibarlı nəticə almaq üçün proqramı yüzlərlə dəfə təkrar işlədirik.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLAYD 06: İNTERAKTİV KUBİT VƏ SUPERPOZİSİYA SINAĞI (BLOCH KÜRƏSİ)
+      ===================================================================== -->
+      <section class="slide-section" id="section-5" data-index="5">
+        <div class="section-heading">
+          <span class="section-tag tag-quantum">Slayd 06 · İnteraktiv Sınaq</span>
+          <h2>Canlı Kubit Sınağı (Bloch Kürəsi)</h2>
+          <p>Bir bit yalnız <strong>yuxarı (0)</strong> və ya <strong>aşağı (1)</strong> ola bilər. Kubit isə bütün kürənin istənilən nöqtəsini göstərə bilən ox kimidir — sürgüləri çəkib yoxlayın!</p>
+        </div>
+
         <div class="panel-card sim-card quantum-border">
           <div class="panel-header">
             <div>
               <span class="section-tag tag-quantum">İnteraktiv 3D Vizualizasiya</span>
-              <h3>Bloch Sferası və Ölçmə Ehtimalı Simulyatoru</h3>
+              <h3>Kubit Kürəsi və 0 / 1 Çıxma Ehtimalı</h3>
             </div>
             <div class="preset-group" id="blochPresets">
-              <button class="chip-btn" data-theta="0" data-phi="0">|0⟩</button>
-              <button class="chip-btn" data-theta="180" data-phi="0">|1⟩</button>
-              <button class="chip-btn active" data-theta="90" data-phi="0">|+⟩</button>
-              <button class="chip-btn" data-theta="90" data-phi="180">|−⟩</button>
+              <button class="chip-btn" data-theta="0" data-phi="0">Tam |0⟩</button>
+              <button class="chip-btn" data-theta="180" data-phi="0">Tam |1⟩</button>
+              <button class="chip-btn active" data-theta="90" data-phi="0">50/50 |+⟩</button>
+              <button class="chip-btn" data-theta="90" data-phi="180">Əks faza |−⟩</button>
               <button class="chip-btn" data-theta="90" data-phi="90">|+i⟩</button>
               <button class="chip-btn" data-theta="90" data-phi="270">|−i⟩</button>
             </div>
@@ -482,37 +575,37 @@
 
           <div class="bloch-grid">
             <div class="bloch-canvas-wrap">
-              <canvas id="blochCanvas" width="380" height="380" aria-label="İnteraktiv Bloch Sferası"></canvas>
-              <div class="canvas-caption">Sürgü ilə \(\theta\) və \(\phi\) bucaqlarını dəyişin və ya baza vəziyyətlərindən birini seçin</div>
+              <canvas id="blochCanvas" width="380" height="380" aria-label="İnteraktiv Kubit Kürəsi"></canvas>
+              <div class="canvas-caption">Yuxarı qütb = 100% |0⟩ · Ekvator = 50% / 50% fırlanan qəpik · Aşağı qütb = 100% |1⟩</div>
             </div>
 
             <div class="bloch-controls">
               <div class="slider-control">
                 <div class="slider-head">
-                  <label for="thetaSlider">Qütb bucağı \(\theta\) (Superpozisiya payı)</label>
-                  <strong class="mono-val" id="thetaVal">90° (0.50π)</strong>
+                  <label for="thetaSlider">0 və 1 arası balans (θ bucağı)</label>
+                  <strong class="mono-val" id="thetaVal">90°</strong>
                 </div>
                 <input type="range" id="thetaSlider" min="0" max="180" value="90" step="1" />
-                <div class="slider-ticks"><span>0° (|0⟩)</span><span>90° (Ekvator)</span><span>180° (|1⟩)</span></div>
+                <div class="slider-ticks"><span>0° (Yalnız 0)</span><span>90° (50/50 Qəpik)</span><span>180° (Yalnız 1)</span></div>
               </div>
 
               <div class="slider-control">
                 <div class="slider-head">
-                  <label for="phiSlider">Nisbi faza \(\phi\) (İnterferensiya fazası)</label>
-                  <strong class="mono-val" id="phiVal">0° (0.00π)</strong>
+                  <label for="phiSlider">Dalğa istiqaməti / Faza (φ bucağı)</label>
+                  <strong class="mono-val" id="phiVal">0°</strong>
                 </div>
                 <input type="range" id="phiSlider" min="0" max="360" value="0" step="1" />
-                <div class="slider-ticks"><span>0°</span><span>90° (+i)</span><span>180° (−)</span><span>270° (−i)</span><span>360°</span></div>
+                <div class="slider-ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
               </div>
 
               <!-- Live State Readout -->
               <div class="state-readout-box">
                 <div class="readout-row">
-                  <span class="readout-label">Cari vəziyyət \(|\psi\rangle\):</span>
+                  <span class="readout-label">Kubit vəziyyəti:</span>
                   <code class="state-eq" id="blochStateEq">0.707|0⟩ + 0.707|1⟩</code>
                 </div>
                 <div class="readout-row">
-                  <span class="readout-label">Bloch koordinatları \((x, y, z)\):</span>
+                  <span class="readout-label">Kürədəki mövqe (x, y, z):</span>
                   <code class="state-coords" id="blochCoords">(1.00, 0.00, 0.00)</code>
                 </div>
               </div>
@@ -521,7 +614,7 @@
               <div class="prob-bars">
                 <div class="prob-item">
                   <div class="prob-label-row">
-                    <span>\(P(|0\rangle) = |\alpha|^2\)</span>
+                    <span>Ölçəndə <strong>0</strong> çıxma ehtimalı</span>
                     <strong class="prob-pct classical-text" id="prob0Text">50.0%</strong>
                   </div>
                   <div class="prob-track">
@@ -530,7 +623,7 @@
                 </div>
                 <div class="prob-item">
                   <div class="prob-label-row">
-                    <span>\(P(|1\rangle) = |\beta|^2\)</span>
+                    <span>Ölçəndə <strong>1</strong> çıxma ehtimalı</span>
                     <strong class="prob-pct quantum-text" id="prob1Text">50.0%</strong>
                   </div>
                   <div class="prob-track">
@@ -540,18 +633,38 @@
               </div>
 
               <div class="phase-note">
-                <strong>Qeyd:</strong> Nisbi faza \(\phi\) z-oxu üzrə ölçmə ehtimallarını (\(|\alpha|^2, |\beta|^2\)) dəyişmir, lakin Hadamard kimi qapılar tətbiq olunduqda <strong>kvant interferensiyasını</strong> müəyyən edir!
+                <strong>İpucu:</strong> İkinci sürgü (faza) 0 və 1 faizlərini dəyişmir, amma kubitin «dalğa yönünü» çevirir — alqoritmlər məhz bu gizli yön sayəsində səhv cavabları söndürür!
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- N-Qubit 2^n Amplitude & RAM Calculator -->
+      <!-- =====================================================================
+           SLAYD 07: KUBİTLƏR ARTANDA NƏ BAŞ VERİR? (2ⁿ KALKULYATORU)
+      ===================================================================== -->
+      <section class="slide-section" id="section-6" data-index="6">
+        <div class="section-heading">
+          <span class="section-tag tag-quantum">Slayd 07 · İkiqat Artan Güc</span>
+          <h2>Niyə 50 Kubit Adi Superkompüteri Üstələyə Bilir?</h2>
+          <p>Hər yeni bit kompüterə sadəcə +1 yer artırır. Hər yeni <strong>kubit</strong> isə eyni anda idarə edilən vəziyyət sayını <strong>2 DƏFƏ (2ⁿ)</strong> böyüdür!</p>
+        </div>
+
+        <div class="analogy-card analogy-quantum">
+          <div class="analogy-emoji" aria-hidden="true">♟️</div>
+          <div class="analogy-body">
+            <span class="analogy-kicker">Bənzətmə · Şahmat Taxtası</span>
+            <h4>Hər Addımda İkiqat Artım</h4>
+            <p>Şahmat taxtasının 1-ci xanasına 1, 2-ciyə 2, 3-cüyə 4 buğda qoysanız, tezliklə bütün dünyadakı buğda çatmaz. Kubitlər də belədir: <strong>30 kubitdə</strong> adi kompüterin RAM-ı dolur, <strong>50 kubitdə</strong> isə dünyanın ən güclü superkompüteri aciz qalır!</p>
+          </div>
+        </div>
+
+        <!-- N-Qubit 2^n & RAM Calculator -->
         <div class="panel-card sim-card">
           <div class="panel-header">
             <div>
-              <span class="section-tag tag-quantum">Eksponensial Miqyaslama Kalkulyatoru</span>
-              <h3>\(n\) Kubit üçün \(2^n\) Kompleks Amplitud və Klassik RAM Tələbi</h3>
+              <span class="section-tag tag-quantum">İnteraktiv Kalkulyator</span>
+              <h3>Kubit Sayı Artıqca Adi Kompüterə Nə Qədər RAM Lazımdır?</h3>
             </div>
             <div class="preset-group" id="qubitPresets">
               <button class="chip-btn" data-n="3">3 kubit</button>
@@ -565,7 +678,7 @@
 
           <div class="slider-control">
             <div class="slider-head">
-              <label for="nQubitSlider">Kubit sayı (\(n\)):</label>
+              <label for="nQubitSlider">Kubit sayını dəyişin (n):</label>
               <strong class="mono-val large-val" id="nQubitDisplay">30 kubit</strong>
             </div>
             <input type="range" id="nQubitSlider" min="1" max="50" value="30" step="1" />
@@ -573,75 +686,79 @@
 
           <div class="calc-metrics-grid">
             <div class="metric-tile">
-              <span class="metric-label">Kompleks Amplitud Sayı (\(2^n\))</span>
+              <span class="metric-label">Eyni Anda İdarə Edilən Vəziyyət (2ⁿ)</span>
               <strong class="metric-value text-quantum" id="ampCountVal">1,073,741,824</strong>
-              <span class="metric-sub" id="ampSciVal">\(1.07 \times 10^9\) baza vəziyyəti</span>
+              <span class="metric-sub" id="ampSciVal">Təxminən 1.07 × 10^9 mümkün vəziyyət</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-label">Klassik Simulyasiya Yaddaşı (complex128 · 16 bayt)</span>
-              <strong class="metric-value text-classical" id="ramReqVal">16.00 GiB RAM</strong>
-              <span class="metric-sub">Hər kompleks ədəd = 2 × 64-bit float</span>
+              <span class="metric-label">Adi Kompüterdə Tələb Olunan RAM</span>
+              <strong class="metric-value text-classical" id="ramReqVal">16 GiB RAM</strong>
+              <span class="metric-sub">Bütün ehtimalları yadda saxlamaq üçün</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-label">Klassik Aparat Qarşılığı</span>
-              <strong class="metric-value" id="hwScaleVal">Güclü İş Stansiyası</strong>
-              <span class="metric-sub" id="hwScaleDesc">Tam vəziyyət vektoru adi noutbukun RAM sərhədindədir</span>
+              <span class="metric-label">Hansı Adi Cihaz Lazımdır?</span>
+              <strong class="metric-value" id="hwScaleVal">Güclü Kompüter (16–32 GB RAM)</strong>
+              <span class="metric-sub" id="hwScaleDesc">30 kubit = 16 GB RAM — adi kompüterin limiti dolur</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           SECTION 4: ƏSAS KVANT HADİSƏLƏRİ VƏ KVANT QAPILARI LABI
+           SLAYD 08: KVANT DOLAŞIQLIĞI («BİR CÜT AYAQQABI»)
       ===================================================================== -->
-      <section class="slide-section" id="section-3" data-index="3">
+      <section class="slide-section" id="section-7" data-index="7">
         <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 04 · Kvant Mexanikası &amp; Dövrələr</span>
-          <h2>Əsas Kvant Hadisələri və İnteraktiv Bell Dövrəsi Labı</h2>
-          <p>Kvant kompüterlərinin hesablama gücü superpozisiya, dolaşıqlıq və interferensiya hadisələrinin unitar qapılar vasitəsilə idarə edilməsindən irəli gəlir.</p>
+          <span class="section-tag tag-quantum">Slayd 08 · Kvantın İkinci Sirri</span>
+          <h2>Kvant Dolaşıqlığı: «Bir Cüt Ayaqqabı» Nümunəsi</h2>
+          <p>İki kubit bir-birinə elə bağlana bilir ki, aralarında minlərlə kilometr məsafə olsa belə, <strong>birinin nəticəsi digərini dərhal təyin edir</strong>.</p>
         </div>
 
-        <!-- 5 Quantum Phenomena Cards -->
-        <div class="phenomena-grid">
-          <article class="info-card accent-quantum">
-            <div class="card-kicker">Hadisə 01</div>
-            <h3>Superpozisiya</h3>
-            <p>Kubit ölçülənə qədər \(|0\rangle\) və \(|1\rangle\) vəziyyətlərinin kompleks amplitudlu xətti kombinasiyasında olur. Bu, sadəcə "ikisi eyni anda" deyil, vəziyyət vektorunun interferensiyaya imkan verən riyazi strukturudur.</p>
-          </article>
-          <article class="info-card accent-quantum">
-            <div class="card-kicker">Hadisə 02</div>
-            <h3>Kvant Dolaşıqlığı (Entanglement)</h3>
-            <p>Bell vəziyyətində \(|\Phi^+\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}\) kubitlər bir-birindən ayrı təsvir oluna bilməz. <strong>Vacib:</strong> <em>No-communication teoreminə</em> əsasən dolaşıqlıqla <strong>işıqdan sürətli informasiya ötürülməsi mümkün deyil</strong> — yalnız qeyri-lokal korrelyasiya yaranır.</p>
-          </article>
-          <article class="info-card accent-quantum">
-            <div class="card-kicker">Hadisə 03</div>
-            <h3>Kvant İnterferensiyası</h3>
-            <p>Kompleks amplitudlar mənfi və ya faza sürüşməli ola bildiyindən, alqoritmlər doğru cavabın amplitudlarını <strong>konstruktiv</strong> şəkildə gücləndirir, yanlış cavabları isə <strong>destruktiv</strong> şəkildə ləğv edir.</p>
-          </article>
-          <article class="info-card accent-quantum">
-            <div class="card-kicker">Hadisə 04</div>
-            <h3>Ölçmə (Kollaps)</h3>
-            <p>Ölçmə əməliyyatı qeyri-dönərdir: kubit \(|\alpha|^2\) ehtimalı ilə \(|0\rangle\), \(|\beta|^2\) ehtimalı ilə \(|1\rangle\) klassik nəticəsinə çökür və ilkin superpozisiya itir. Buna görə dövrələr yüzlərlə dəfə (<em>shots</em>) icra olunur.</p>
-          </article>
-          <article class="info-card accent-quantum">
-            <div class="card-kicker">Hadisə 05</div>
-            <h3>Klonlaşdırmama Teoremi</h3>
-            <p>Naməlum ixtiyari \(|\psi\rangle\) kvant vəziyyətinin dəqiq surətini yaradan unitar əməliyyat mövcud deyil (\(U|\psi\rangle|0\rangle \neq |\psi\rangle|\psi\rangle\)). Bu, klassik ehtiyat kopyalamanı mümkünsüz edir, lakin kvant kriptoqrafiyasını qoruyur.</p>
-          </article>
+        <div class="analogy-card analogy-quantum">
+          <div class="analogy-emoji" aria-hidden="true">👟📦</div>
+          <div class="analogy-body">
+            <span class="analogy-kicker">Gündəlik Həyat Bənzətməsi</span>
+            <h4>Bakı və Londondakı İki Qutu</h4>
+            <p>Təsəvvür edin: bir cüt ayaqqabının sağ tayını bir qutuya, sol tayını digər qutuya qoyub bağlayırıq. Qutunun birini <strong>Bakıda</strong> saxlayır, o birini <strong>Londona</strong> göndəririk. Bakıdakı qutunu açıb <strong>sağ ayaqqabını</strong> görən saniyə, Londondakı qutuda <strong>sol ayaqqabı</strong> olduğunu dərhal bilirik! Dolaşıq kubitlər də belədir — birini ölçüb <code>0</code> görən kimi, digərinin də dərhal uyğun nəticə verdiyini görürük.</p>
+          </div>
         </div>
 
-        <!-- Interactive Bell Circuit Simulator -->
+        <div class="grid-2">
+          <article class="info-card accent-classical">
+            <div class="card-kicker">❓ Məşhur Sual</div>
+            <h3>İşıqdan Sürətli Mesaj Göndərmək Olarmı?</h3>
+            <p><strong>Xeyr!</strong> Çünki qutunu açan şəxs içindən nə çıxacağını (0 yoxsa 1) özü seçə bilmir — nəticə tam təsadüfidir. Sadəcə iki tərəf sonradan zəng edib nəticələri tutuşduranda 100% uyğun gəldiyini görür.</p>
+          </article>
+
+          <article class="info-card accent-quantum">
+            <div class="card-kicker">🔒 Kopyalamaq Olmur</div>
+            <h3>Kubitlərdə «Ctrl+C / Ctrl+V» Yoxdur</h3>
+            <p>Adi faylı milyon dəfə kopyalamaq olar. Amma naməlum bir kubitin eyni surətini çıxarmaq təbiət qanunlarına görə <strong>mümkünsüzdür</strong>. Bu xassə gələcəyin gizli rabitəsini dinləməyə qarşı qoruyur.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLAYD 09: İNTERAKTİV BELL DOLAŞIQLIĞI SINAQ LABI
+      ===================================================================== -->
+      <section class="slide-section" id="section-8" data-index="8">
+        <div class="section-heading">
+          <span class="section-tag tag-quantum">Slayd 09 · İnteraktiv Dolaşıqlıq Labı</span>
+          <h2>Özün Sına: İki Kubiti Bir-birinə Dolaşdır!</h2>
+          <p>Aşağıdakı <strong>1 → 2 → Ölç</strong> düymələrinə ardıcıl basın və iki kubitin həmişə qoşa (<code>00</code> və ya <code>11</code>) çıxdığını canlı müşahidə edin.</p>
+        </div>
+
         <div class="panel-card sim-card quantum-border">
           <div class="panel-header">
             <div>
-              <span class="section-tag tag-quantum">İnteraktiv Simulyator · 2-Kubit Vəziyyət Vektoru</span>
-              <h3>Bell Dövrəsi Simulyatoru: \(|00\rangle \xrightarrow{H_0} \xrightarrow{\text{CNOT}_{0,1}} |\Phi^+\rangle\)</h3>
+              <span class="section-tag tag-quantum">İnteraktiv Simulyator · Bell Dövrəsi</span>
+              <h3>2 Kubitli Dolaşıqlıq Təcrübəsi (1024 Ölçmə)</h3>
             </div>
             <div class="bell-header-controls">
-              <label class="switch-toggle" title="NISQ cihazlarındakı real qapı və oxuma xətalarını aktivləşdir">
+              <label class="switch-toggle" title="Real kvant cihazlarındakı təsadüfi səs-küyü sınaqdan keçirin">
                 <input type="checkbox" id="bellNoiseToggle" />
                 <span class="switch-slider"></span>
-                <span class="switch-text">Real Cihaz Səs-küyü (NISQ)</span>
+                <span class="switch-text">Real Cihaz Səs-küyü (Xəta)</span>
               </label>
             </div>
           </div>
@@ -682,19 +799,19 @@
               </div>
 
               <div class="bell-btn-row">
-                <button class="action-btn btn-quantum" id="applyHBtn">1. H (Hadamard) Tətbiq Et</button>
-                <button class="action-btn btn-quantum" id="applyCnotBtn">2. CNOT (q₀ → q₁) Tətbiq Et</button>
-                <button class="action-btn btn-primary" id="runShotsBtn">▶ 1024 dəfə ölç (Run Shots)</button>
+                <button class="action-btn btn-quantum" id="applyHBtn">1. H Qapısı (Qəpiyi Fırlat)</button>
+                <button class="action-btn btn-quantum" id="applyCnotBtn">2. CNOT (Kubitləri Bağla)</button>
+                <button class="action-btn btn-primary" id="runShotsBtn">▶ 1024 Dəfə Ölç</button>
                 <button class="action-btn btn-ghost" id="resetBellBtn">↺ Sıfırla</button>
               </div>
 
               <div class="bell-state-card">
                 <div class="bell-state-head">
-                  <span>Addım-addım Vəziyyət Vektoru</span>
-                  <span class="bell-status-badge" id="bellStatusBadge">Başlanğıc Vəziyyət</span>
+                  <span>Hazırkı Vəziyyət</span>
+                  <span class="bell-status-badge" id="bellStatusBadge">Başlanğıc: Hər ikisi 0</span>
                 </div>
                 <div class="bell-dirac" id="bellDirac">|ψ⟩ = 1.000|00⟩</div>
-                <p class="bell-step-note" id="bellStepNote">Hər iki kubit klassik |00⟩ başlanğıc vəziyyətindədir. Superpozisiya yaratmaq üçün əvvəlcə H qapısını tətbiq edin.</p>
+                <p class="bell-step-note" id="bellStepNote">Hər iki kubit adi 00 halındadır. Başlamaq üçün əvvəlcə «1. H Qapısı» düyməsinə klikləyin.</p>
 
                 <div class="amp-mini-grid" id="bellAmpGrid">
                   <!-- Populated by JS -->
@@ -705,7 +822,7 @@
             <!-- Right: Bar Chart Histogram -->
             <div class="bell-right">
               <div class="chart-header">
-                <h4>Ölçmə Nəticələri Paylanması (1024 Shots)</h4>
+                <h4>1024 Ölçmənin Nəticələri</h4>
                 <span class="chart-mode-pill" id="bellChartMode">İdeal Simulyator</span>
               </div>
               <div class="histogram-box" id="bellHistogram">
@@ -735,181 +852,88 @@
                 </div>
               </div>
               <p class="hist-footnote" id="bellChartFootnote">
-                "1024 dəfə ölç" düyməsini klikləyərək təsadüfi kvant ölçmə statistikasını müşahidə edin.
+                «1024 Dəfə Ölç» düyməsinə klikləyib nəticələrin necə paylandığını görün.
               </p>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Other Essential Quantum Gates Cards -->
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <span class="section-tag tag-quantum">Unitar Kvant Qapıları</span>
-              <h3>Digər Əsas Kvant Qapıları (\(X, Z, S, T\), Toffoli)</h3>
-            </div>
-          </div>
-          <div class="gates-ref-grid" id="quantumGatesGrid">
-            <!-- Populated from data.js -->
+      <!-- =====================================================================
+           SLAYD 10: KVANT ALQORİTMLƏRİ (ŞOR, QROVER VƏ KİMYA)
+      ===================================================================== -->
+      <section class="slide-section" id="section-9" data-index="9">
+        <div class="section-heading">
+          <span class="section-tag tag-quantum">Slayd 10 · Kvant Üstünlüyü</span>
+          <h2>Kvant Kompüteri Hansı Məsələlərdə Çox Sürətlidir?</h2>
+          <p>Kvant kompüteri <strong>hər işi</strong> sürətləndirmir — amma xüsusi riyazi alqoritmlərlə bəzi çox çətin məsələlərdə misilsiz fərq yaradır.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card accent-quantum">
+            <div class="card-kicker">🔐 1994 · Çox Böyük Sürətlənmə</div>
+            <h3>Şor Alqoritmi (Şifrə Açma)</h3>
+            <p>Çox böyük ədədləri sadə vuruqlara bölmək adi kompüterə <strong>min illər</strong> aparır (internet şifrələri buna söykənir). Güclü kvant kompüteri bunu Şor alqoritmi ilə <strong>saatlar içində</strong> edə bilər.</p>
+          </article>
+
+          <article class="info-card accent-quantum">
+            <div class="card-kicker">📖 1996 · Kvadratik Sürətlənmə</div>
+            <h3>Qrover Alqoritmi (Axtarış)</h3>
+            <p>Qarışıq siyahıda (məsələn, <strong>10,000 səhifəlik</strong> əlifba sırasız kitabda) bir adı tapmaq üçün adi kompüter orta hesabla 5,000 səhifə baxır. Qrover bunu cəmi <strong>~79 addımda</strong> tapır!</p>
+          </article>
+
+          <article class="info-card accent-classical">
+            <div class="card-kicker">🧪 Hibrid (CPU + QPU)</div>
+            <h3>Molekullar və Marşrutlar</h3>
+            <p>Yeni dərman molekullarının necə işlədiyini hesablamaq (VQE) və çatdırılma maşınları üçün ən qısa yolu tapmaq (QAOA) — adi və kvant prosessorları burada birlikdə işləyir.</p>
+          </article>
+        </div>
+
+        <div class="analogy-card analogy-classical">
+          <div class="analogy-emoji" aria-hidden="true">🚗✈️</div>
+          <div class="analogy-body">
+            <span class="analogy-kicker">Sadə Bənzətmə</span>
+            <h4>Təyyarə İlə Yaxın Marketə Getmirik!</h4>
+            <p>Qısa məsafə üçün maşın (klassik kompüter) daha rahat və sürətlidir. Təyyarə (kvant kompüteri) isə yalnız okeanları aşmaq — yəni adi kompüterin gücünün çatmadığı nəhəng elmi məsələlər üçündür.</p>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           SECTION 5: FİZİKİ REALLAŞDIRMA VƏ ARXİTEKTURA
+           SLAYD 11: İNTERAKTİV QROVER AXTARIŞ YARIŞI (10,000 SƏHİFƏLİK KİTAB)
       ===================================================================== -->
-      <section class="slide-section" id="section-4" data-index="4">
+      <section class="slide-section" id="section-10" data-index="10">
         <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 05 · Kvant Aparat Texnologiyaları</span>
-          <h2>Fiziki Kubit Reallaşdırmaları və Hesablama Modelləri</h2>
-          <p>Klassik silikon CMOS monopoliyasından fərqli olaraq, kvant hesablamada hələ vahid dominant fiziki platforma yoxdur — altı əsas texnoloji yanaşma paralel inkişaf edir.</p>
+          <span class="section-tag tag-quantum">Slayd 11 · İnteraktiv Sürət Yarışı</span>
+          <h2>Qrover Axtarışı: «10,000 Səhifəlik Qarışıq Kitab» Nümunəsi</h2>
+          <p>Təsəvvür edin: 10,000 səhifəlik qarışıq kitabda bir dostunuzun adını axtarırsınız. Adi kompüter səhifələri bir-bir vərəqləyir, Qrover isə kvant dalğaları ilə saniyələr içində tapır!</p>
         </div>
 
-        <!-- 6 Physical Qubit Platform Cards -->
-        <div class="hardware-grid" id="hardwareGrid">
-          <!-- Populated from data.js -->
-        </div>
-
-        <!-- Gate-based Universal vs Quantum Annealing -->
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <span class="section-tag">Arxitektura Paradiqmaları</span>
-              <h3>Qapı Əsaslı Universal Model vs Kvant Yandırma (Quantum Annealing)</h3>
-            </div>
-          </div>
-
-          <div class="vs-grid">
-            <div class="vs-card vs-quantum">
-              <div class="vs-badge">Universal Kvant Kompüteri</div>
-              <h4>Qapı Əsaslı Model (Gate-Based)</h4>
-              <ul class="clean-list">
-                <li><strong>Prinsip:</strong> Kubitlər üzərində ardıcıl unitar məntiq qapıları (\(H, CNOT, T\)) tətbiq edilməklə ixtiyari kvant dövrəsi icra olunur.</li>
-                <li><strong>Tətbiq dairəsi:</strong> Universal — Şor, Qrover, VQE, QAOA, kvant kimyası və istənilən BQP alqoritmini işlədə bilir.</li>
-                <li><strong>Xəta korreksiyası:</strong> Məntiqi kubitlər və Səth kodu ilə tam xətaya davamlı (Fault-Tolerant) miqyaslanma mümkündür.</li>
-                <li><strong>Nümunələr:</strong> IBM Eagle/Heron, Google Sycamore/Willow, IonQ, Quantinuum, QuEra.</li>
-              </ul>
-            </div>
-
-            <div class="vs-divider" aria-hidden="true">VS</div>
-
-            <div class="vs-card vs-classical">
-              <div class="vs-badge">İxtisaslaşmış Optimizator</div>
-              <h4>Kvant Yandırma (Quantum Annealing)</h4>
-              <ul class="clean-list">
-                <li><strong>Prinsip:</strong> Sistemin Hamiltonyanı adiabatik olaraq dəyişdirilir; kvant tunellənməsi vasitəsilə enerji funksiyasının qlobal minimumu (QUBO / İzinq modeli) axtarılır.</li>
-                <li><strong>Tətbiq dairəsi:</strong> Yalnız kombinator optimallaşdırma və nümunələmə (məs. logistika, planlama) üçün ixtisaslaşmışdır; <strong>Şor alqoritmini icra edə bilmir</strong>.</li>
-                <li><strong>Kubit sayı:</strong> 5000+ fiziki kubitə çatsa da, universal qapı modeli kubitləri ilə birbaşa müqayisə olunmur.</li>
-                <li><strong>Nümunə:</strong> D-Wave Advantage sistemləri.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 6: ALQORİTMLƏR, MÜRƏKKƏBLİK SİNİFLƏRİ VƏ QROVER SİMULYATORU
-      ===================================================================== -->
-      <section class="slide-section" id="section-5" data-index="5">
-        <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 06 · Hesablama Nəzəriyyəsi &amp; Alqoritmlər</span>
-          <h2>Mürəkkəblik Sinifləri, Kvant Alqoritmləri və Qrover Müqayisəsi</h2>
-          <p>Kvant kompüterləri bütün NP-tam məsələləri polinomial vaxtda həll etmir; lakin müəyyən riyazi struktura malik problemlərdə üstel və ya kvadratik sürətlənmə təmin edir.</p>
-        </div>
-
-        <!-- Complexity Classes Diagram + Algorithms -->
-        <div class="complexity-split">
-          <div class="panel-card">
-            <div class="panel-header">
-              <div>
-                <span class="section-tag">Hesablama Nəzəriyyəsi</span>
-                <h3>\(P \subseteq BPP \subseteq BQP\) və \(NP\) Diaqramı</h3>
-              </div>
-              <span class="hint-pill">Siniflərin üzərinə klikləyin</span>
-            </div>
-
-            <div class="complexity-svg-wrap">
-              <svg viewBox="0 0 460 280" class="complexity-svg" role="img" aria-label="P, BPP, BQP və NP mürəkkəblik sinifləri diaqramı">
-                <!-- PSPACE outer frame -->
-                <rect x="8" y="8" width="444" height="264" rx="18" class="cx-outer"/>
-                <text x="24" y="30" class="cx-label-dim">PSPACE</text>
-
-                <!-- NP ellipse -->
-                <ellipse cx="268" cy="142" rx="158" ry="102" class="cx-region cx-np" data-cx="NP"/>
-                <text x="372" y="78" class="cx-title cx-text-amber">NP</text>
-
-                <!-- NP-Complete region -->
-                <path d="M 332 88 Q 396 142 332 198 Q 418 188 418 142 Q 418 96 332 88 Z" class="cx-region cx-npc" data-cx="NPC"/>
-                <text x="364" y="146" class="cx-sub cx-text-amber">NP-Tam</text>
-
-                <!-- BQP ellipse -->
-                <ellipse cx="182" cy="148" rx="142" ry="92" class="cx-region cx-bqp" data-cx="BQP"/>
-                <text x="72" y="96" class="cx-title cx-text-quantum">BQP</text>
-
-                <!-- Factoring dot in NP intersect BQP outside P -->
-                <circle cx="256" cy="116" r="5" class="cx-dot-quantum"/>
-                <text x="266" y="120" class="cx-dot-label">Faktorizasiya (Şor)</text>
-
-                <!-- BPP ellipse -->
-                <ellipse cx="170" cy="166" rx="92" ry="56" class="cx-region cx-bpp" data-cx="BPP"/>
-                <text x="192" y="142" class="cx-sub cx-text-classical">BPP</text>
-
-                <!-- P ellipse -->
-                <ellipse cx="152" cy="174" rx="56" ry="34" class="cx-region cx-p active" data-cx="P"/>
-                <text x="152" y="179" text-anchor="middle" class="cx-title cx-text-classical">P</text>
-              </svg>
-            </div>
-
-            <div class="cx-inspector" id="cxInspector" aria-live="polite">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <div class="algo-stack">
-            <article class="info-card accent-quantum">
-              <div class="card-kicker">Üstel Sürətlənmə · 1994</div>
-              <h3>Şor Alqoritmi (Faktorizasiya)</h3>
-              <p>Kvant Furye Çevirməsi (QFT) vasitəsilə gizli dövrü (period) taparaq \(N\) ədədini \(O((\log N)^3)\) vaxtda vuruqlara ayırır. Ən yaxşı klassik alqoritm (GNFS) sub-eksponensialdır. RSA və ECC şifrələməsi üçün əsas nəzəri təhlükədir.</p>
-            </article>
-            <article class="info-card accent-quantum">
-              <div class="card-kicker">Hibrid NISQ Alqoritmi</div>
-              <h3>VQE (Variational Quantum Eigensolver)</h3>
-              <p>Parametrik kvant dövrəsi (ansatz) molekulyar dalğa funksiyasını hazırlayır, klassik optimizator isə parametrləri yeniləyərək sistemin minimum enerjisini (ground state) tapır.</p>
-            </article>
-            <article class="info-card accent-quantum">
-              <div class="card-kicker">Hibrid Optimallaşdırma</div>
-              <h3>QAOA (Quantum Approximate Optimization)</h3>
-              <p>Qraf bölmələmə (Max-Cut), marşrutlama və resurs paylanması kimi kombinator optimallaşdırma məsələlərində təqribi optimal həllər tapmaq üçün kvant-klassik döngü istifadə edir.</p>
-            </article>
-          </div>
-        </div>
-
-        <!-- Interactive Grover vs Classical Search Simulator -->
         <div class="panel-card sim-card quantum-border">
           <div class="panel-header">
             <div>
-              <span class="section-tag tag-quantum">İnteraktiv Sürət Simulyatoru</span>
-              <h3>Qrover \(O(\sqrt{N})\) vs Klassik \(O(N)\) Axtarış Müqayisəsi</h3>
+              <span class="section-tag tag-quantum">Canlı Yarış Simulyatoru</span>
+              <h3>Adi Axtarış vs Qrover Kvant Axtarışı</h3>
             </div>
             <div class="preset-group" id="groverPresets">
-              <button class="chip-btn" data-n="100">N = 100</button>
-              <button class="chip-btn" data-n="1000">N = 1,000</button>
-              <button class="chip-btn active" data-n="10000">N = 10,000</button>
-              <button class="chip-btn" data-n="100000">N = 100,000</button>
-              <button class="chip-btn" data-n="1000000">N = 1,000,000</button>
+              <button class="chip-btn" data-n="100">100 səhifə</button>
+              <button class="chip-btn" data-n="1000">1,000 səhifə</button>
+              <button class="chip-btn active" data-n="10000">10,000 səhifə</button>
+              <button class="chip-btn" data-n="100000">100,000 səhifə</button>
+              <button class="chip-btn" data-n="1000000">1,000,000 səhifə</button>
             </div>
           </div>
 
           <div class="grover-controls-bar">
             <div class="grover-slider-wrap">
-              <label for="groverLogSlider">Element sayı \(N\) (loqarifmik sürgü):</label>
+              <label for="groverLogSlider">Kitabın səhifə sayı (N):</label>
               <input type="range" id="groverLogSlider" min="1" max="7" step="0.05" value="4" />
             </div>
             <div class="grover-actions">
               <label class="switch-toggle">
                 <input type="checkbox" id="groverLogScale" />
                 <span class="switch-slider"></span>
-                <span class="switch-text">Loqarifmik Şkala</span>
+                <span class="switch-text">Loqarifmik Görünüş</span>
               </label>
               <button class="action-btn btn-primary" id="runGroverRaceBtn">▶ Yarışı Başlat</button>
             </div>
@@ -917,28 +941,28 @@
 
           <div class="grover-metrics-row">
             <div class="g-metric">
-              <span>Verilənlər Bazası (\(N\))</span>
+              <span>Kitabdakı Səhifə Sayı (N)</span>
               <strong id="groverNVal">10,000</strong>
             </div>
             <div class="g-metric">
-              <span>Klassik Orta Sorğu (\(N/2\))</span>
+              <span>Adi Kompüter (Orta cəhd)</span>
               <strong class="text-classical" id="groverClassicalAvg">5,000</strong>
             </div>
             <div class="g-metric">
-              <span>Qrover İterasiyası (\(\frac{\pi}{4}\sqrt{N}\))</span>
+              <span>Qrover Kvant Axtarışı</span>
               <strong class="text-quantum" id="groverQuantumOps">79</strong>
             </div>
             <div class="g-metric">
-              <span>Sürətlənmə Əmsalı</span>
-              <strong class="text-emerald" id="groverSpeedup">63.3× az sorğu</strong>
+              <span>Fərq (Sürətlənmə)</span>
+              <strong class="text-emerald" id="groverSpeedup">63.3× daha sürətli</strong>
             </div>
           </div>
 
           <div class="race-bars">
             <div class="race-row">
               <div class="race-label">
-                <strong class="text-classical">Klassik Xətti Axtarış · \(O(N)\)</strong>
-                <span class="mono-val" id="raceClassicalCounter">5,000 orta / 10,000 maks. sorğu</span>
+                <strong class="text-classical">Adi Kompüter (Bir-bir vərəqləmə)</strong>
+                <span class="mono-val" id="raceClassicalCounter">Orta 5,000 / maks. 10,000 səhifə</span>
               </div>
               <div class="race-track">
                 <div class="race-fill fill-classical" id="raceClassicalBar" style="width: 100%;"></div>
@@ -947,8 +971,8 @@
 
             <div class="race-row">
               <div class="race-label">
-                <strong class="text-quantum">Qrover Kvant Axtarışı · \(O(\sqrt{N})\)</strong>
-                <span class="mono-val" id="raceQuantumCounter">79 oracle sorğusu</span>
+                <strong class="text-quantum">Qrover Kvant Üsulu (√N addım)</strong>
+                <span class="mono-val" id="raceQuantumCounter">Cəmi 79 kvant addımı</span>
               </div>
               <div class="race-track">
                 <div class="race-fill fill-quantum" id="raceQuantumBar" style="width: 1.58%;"></div>
@@ -957,46 +981,45 @@
           </div>
 
           <div class="oracle-warning">
-            <strong>Elmi Məhdudiyyət (Oracle Xərcləri):</strong> Qrover alqoritmi yalnız <em>kvadratik</em> sürətlənmə verir (üstel deyil). Real tətbiqlərdə klassik verilənlərin kvant yaddaşına (QRAM) yüklənməsi və <strong>Oracle dövrəsinin qapı dərinliyi + xəta korreksiyası xərcləri</strong> böyük ola bilər. Buna görə Qrover əsasən strukturlaşmamış kriptoqrafik açar axtarışı (məs. AES hücumları) və məntiqi təminetmə (SAT) kimi oracle-ı alqoritmik hesablanan məsələlərdə mənalıdır.
+            <strong>Kiçik Qeyd:</strong> Kitab əvvəlcədən əlifba sırası ilə düzülübsə, adi kompüter də bunu çox tez tapır. Qrover yalnız <strong>tam qarışıq, sırasız</strong> axtarışlarda (məsələn, gizli şifrə açarı axtaranda) böyük üstünlük verir!
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           SECTION 7: PRAKTİKİ PROQRAMLAŞDIRMA (QİSKİT KODU)
+           SLAYD 12: KVANT PROQRAMLAŞDIRMA VƏ CANLI QİSKİT KODU
       ===================================================================== -->
-      <section class="slide-section" id="section-6" data-index="6">
+      <section class="slide-section" id="section-11" data-index="11">
         <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 07 · Proqram Ekosistemi &amp; Kodlaşdırma</span>
-          <h2>Praktiki Kvant Proqramlaşdırma və Qiskit Nümunəsi</h2>
-          <p>Müasir kvant dövrələri əsasən Python əsaslı SDK-lar vasitəsilə klassik kompüterdə tərtib olunur, transpilyasiya edilir və ya lokal simulyatora (Aer), ya da bulud üzərindən real QPU-ya göndərilir.</p>
+          <span class="section-tag tag-quantum">Slayd 12 · Kvant Kodlaşdırma</span>
+          <h2>Kvant Kompüteri Necə Proqramlaşdırılır? (Python + Qiskit)</h2>
+          <p>Kvant kodu yazmaq üçün yeni cihaz almaq lazım deyil — adi <strong>Python</strong> dilində yazılır və bulud vasitəsilə real kvant prosessoruna göndərilir.</p>
         </div>
 
-        <!-- 4 Quantum SDKs -->
         <div class="grid-4">
           <article class="info-card accent-quantum">
-            <div class="card-kicker">IBM · Python · Açıq Mənbə</div>
+            <div class="card-kicker">IBM · Python</div>
             <h3>Qiskit</h3>
-            <p>Ən geniş yayılmış sənaye standartı SDK. Dövrə dizaynı, transpilyasiya, <code>AerSimulator</code> ilə lokal test və IBM Quantum bulud prosessorlarına birbaşa çıxış təmin edir.</p>
+            <p>Dünyada ən məşhur pulsuz kvant kitabxanası. Həm ev kompüterində, həm də IBM buludunda işləyir.</p>
           </article>
           <article class="info-card accent-classical">
             <div class="card-kicker">Google · Python</div>
             <h3>Cirq</h3>
-            <p>NISQ prosessorlarının fiziki topologiyası, səs-küy modelləri və aparat səviyyəli qapı zamanlaması (pulse/timing) üzərində dəqiq nəzarət üçün yaradılmışdır.</p>
+            <p>Google-un öz kvant çiplərini dəqiq idarə etmək üçün hazırladığı Python aləti.</p>
           </article>
           <article class="info-card accent-quantum">
-            <div class="card-kicker">Xanadu · Python · QML</div>
+            <div class="card-kicker">Xanadu · AI</div>
             <h3>PennyLane</h3>
-            <p>Diferensiallana bilən kvant proqramlaşdırma kitabxanası. PyTorch, TensorFlow və JAX ilə inteqrasiya olunaraq hibrid VQE və Kvant Maşın Öyrənməsi (QML) iş axınlarını sadələşdirir.</p>
+            <p>Kvant hesablamasını Süni İntellekt (PyTorch) ilə birləşdirmək üçün hazırlanmış kitabxana.</p>
           </article>
           <article class="info-card accent-classical">
-            <div class="card-kicker">Microsoft · Xüsusi Dil</div>
+            <div class="card-kicker">Microsoft</div>
             <h3>Q# (Q-Sharp)</h3>
-            <p>Yalnız kvant alqoritmləri üçün sıfırdan dizayn edilmiş yüksək səviyyəli dil. Azure Quantum və gələcək xətaya davamlı sistemlər üçün güclü <em>Resource Estimator</em> alətinə malikdir.</p>
+            <p>Microsoft-un sırf kvant proqramları üçün yaratdığı xüsusi proqramlaşdırma dili.</p>
           </article>
         </div>
 
-        <!-- Syntax-Highlighted Qiskit Code Block -->
+        <!-- Interactive Qiskit Code Panel -->
         <div class="panel-card code-panel">
           <div class="code-toolbar">
             <div class="code-file-meta">
@@ -1011,41 +1034,41 @@
           </div>
 
           <div class="code-body">
-            <pre class="code-pre"><code id="qiskitCodeDisplay"><span class="line"><span class="ln">01</span><span class="cmt"># Qiskit ilə 2-kubitlik Bell dolaşıq vəziyyətinin yaradılması və ölçülməsi</span></span>
+            <pre class="code-pre"><code id="qiskitCodeDisplay"><span class="line"><span class="ln">01</span><span class="cmt"># Python (Qiskit) ilə 2 kubiti bir-birinə dolaşdırmaq (Bell vəziyyəti)</span></span>
 <span class="line"><span class="ln">02</span><span class="kw">from</span> <span class="mod">qiskit</span> <span class="kw">import</span> <span class="cls">QuantumCircuit</span></span>
 <span class="line"><span class="ln">03</span><span class="kw">from</span> <span class="mod">qiskit_aer</span> <span class="kw">import</span> <span class="cls">AerSimulator</span></span>
 <span class="line"><span class="ln">04</span></span>
-<span class="line"><span class="ln">05</span><span class="cmt"># 1. 2 kvant kubiti və 2 klassik bitdən ibarət dövrə yaradılır</span></span>
+<span class="line"><span class="ln">05</span><span class="cmt"># 1. 2 kubit və nəticəni yazmaq üçün 2 adi bit yaradırıq</span></span>
 <span class="line"><span class="ln">06</span>qc <span class="op">=</span> <span class="cls">QuantumCircuit</span>(<span class="num">2</span>, <span class="num">2</span>)</span>
 <span class="line"><span class="ln">07</span></span>
-<span class="line"><span class="ln">08</span><span class="cmt"># 2. q0 kubitinə Hadamard (H) qapısı: |00⟩ → (|00⟩ + |10⟩) / √2</span></span>
+<span class="line"><span class="ln">08</span><span class="cmt"># 2. Birinci kubiti "fırlanan qəpik" (superpozisiya) halına gətiririk</span></span>
 <span class="line"><span class="ln">09</span>qc.<span class="fn">h</span>(<span class="num">0</span>)</span>
 <span class="line"><span class="ln">10</span></span>
-<span class="line"><span class="ln">11</span><span class="cmt"># 3. CNOT qapısı (nəzarət: q0, hədəf: q1): |Φ+⟩ = (|00⟩ + |11⟩) / √2</span></span>
+<span class="line"><span class="ln">11</span><span class="cmt"># 3. İki kubiti bir-birinə bağlayırıq (dolaşıqlıq - CNOT qapısı)</span></span>
 <span class="line"><span class="ln">12</span>qc.<span class="fn">cx</span>(<span class="num">0</span>, <span class="num">1</span>)</span>
 <span class="line"><span class="ln">13</span></span>
-<span class="line"><span class="ln">14</span><span class="cmt"># 4. Kvant vəziyyətini klassik bitlərə ölç</span></span>
+<span class="line"><span class="ln">14</span><span class="cmt"># 4. Kubitləri ölçüb nəticəni adi bitlərə yazırıq</span></span>
 <span class="line"><span class="ln">15</span>qc.<span class="fn">measure</span>([<span class="num">0</span>, <span class="num">1</span>], [<span class="num">0</span>, <span class="num">1</span>])</span>
 <span class="line"><span class="ln">16</span></span>
-<span class="line"><span class="ln">17</span><span class="cmt"># 5. Lokal kvant simulyatorunda 1024 dəfə icra et</span></span>
+<span class="line"><span class="ln">17</span><span class="cmt"># 5. Proqramı simulyatorda 1024 dəfə sınaqdan keçiririk</span></span>
 <span class="line"><span class="ln">18</span>simulator <span class="op">=</span> <span class="cls">AerSimulator</span>()</span>
 <span class="line"><span class="ln">19</span>job <span class="op">=</span> simulator.<span class="fn">run</span>(qc, shots<span class="op">=</span><span class="num">1024</span>)</span>
 <span class="line"><span class="ln">20</span>counts <span class="op">=</span> job.<span class="fn">result</span>().<span class="fn">get_counts</span>()</span>
 <span class="line"><span class="ln">21</span></span>
-<span class="line"><span class="ln">22</span><span class="fn">print</span>(<span class="str">"Bell vəziyyəti ölçmə nəticələri:"</span>, counts)</span></code></pre>
+<span class="line"><span class="ln">22</span><span class="fn">print</span>(<span class="str">"1024 ölçmənin nəticəsi:"</span>, counts)</span></code></pre>
           </div>
 
           <div class="terminal-output" id="codeTerminalOutput">
             <div class="terminal-head">
               <div class="terminal-bar">$ python bell_state_qiskit.py</div>
-              <span class="sim-run-badge" id="codeSimRunBadge">Gözləmədə · 1024 shots</span>
+              <span class="sim-run-badge" id="codeSimRunBadge">Hazırdır · 1024 ölçmə</span>
             </div>
-            <pre class="terminal-text terminal-idle" id="codeTerminalText"># 1024 shot-luq Bell State simulyasiyasını icra etmək üçün «▶ Kodu Simulyasiya Et» düyməsinə basın.</pre>
+            <pre class="terminal-text terminal-idle" id="codeTerminalText"># Kodu canlı işlədib 1024 sınağın nəticəsini görmək üçün «▶ Kodu Simulyasiya Et» düyməsinə basın.</pre>
 
             <div class="code-sim-results hidden" id="codeSimResults" aria-live="polite">
               <div class="code-sim-results-head">
-                <span class="code-sim-title">Bell State (|Φ⁺⟩) Ölçmə Ehtimal Paylanması</span>
-                <span class="code-sim-meta" id="codeSimTotalMeta">AerSimulator · shots = 1024</span>
+                <span class="code-sim-title">Bell Dolaşıqlığı · 1024 Ölçmənin Paylanması</span>
+                <span class="code-sim-meta" id="codeSimTotalMeta">AerSimulator · 1024 ölçmə</span>
               </div>
 
               <div class="code-prob-list">
@@ -1103,7 +1126,7 @@
               </div>
 
               <div class="code-sim-summary" id="codeSimSummary">
-                İdeal Bell dolaşıq vəziyyətində (|Φ⁺⟩ = (|00⟩ + |11⟩)/√2) 1024 ölçmənin təxminən ~50%-i |00⟩, ~50%-i isə |11⟩ verir; |01⟩ və |10⟩ nəticələri alınmır.
+                İki kubit bir-birinə bağlı olduğu üçün 1024 ölçmənin təxminən yarısı 00, yarısı isə 11 çıxır; 01 və 10 heç vaxt alınmır.
               </div>
             </div>
           </div>
@@ -1111,13 +1134,55 @@
       </section>
 
       <!-- =====================================================================
-           SECTION 8: 9 MEYARLI MÜQAYİSƏLİ TƏHLİL CƏDVƏLİ
+           SLAYD 13: REAL KVANT CİHAZLARI VƏ ÇƏTİNLİKLƏR
       ===================================================================== -->
-      <section class="slide-section" id="section-7" data-index="7">
+      <section class="slide-section" id="section-12" data-index="12">
         <div class="section-heading">
-          <span class="section-tag">Bölmə 08 · Sistematik Müqayisə</span>
-          <h2>9 Meyarlı Müqayisəli Təhlil: Klassik vs Kvant Sistemləri</h2>
-          <p>İki hesablama paradiqmasının informasiya modeli, aparat tələbləri, miqyaslanma dinamikası və enerji profili üzrə əsas fərqləri.</p>
+          <span class="section-tag tag-quantum">Slayd 13 · Fiziki Quruluş və Çətinliklər</span>
+          <h2>Kvant Kompüterləri Nədən Hazırlanır və Niyə Evimizdə Yoxdur?</h2>
+          <p>Adi kompüterlərin hamısı silikon çipdən hazırlanır. Kvant dünyasında isə hələ 4 fərqli texnologiya yarışır.</p>
+        </div>
+
+        <!-- 4 Physical Qubit Platform Cards (populated from data.js) -->
+        <div class="grid-4" id="hardwareGrid">
+          <!-- Populated from data.js -->
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <span class="section-tag tag-amber">Əsas 3 Çətinlik</span>
+              <h3>Niyə «Kvant Noutbuk» Hələ Mümkün Deyil?</h3>
+            </div>
+          </div>
+
+          <div class="nisq-grid">
+            <div class="nisq-card">
+              <h4>❄️ 1. Kosmosdan Da Soyuq Mühit</h4>
+              <p>Superkeçirici kubitlər <strong>-273°C</strong> temperaturda işləyir. Bu, açıq kosmosun özündən belə soyuqdur — ona görə xüsusi nəhəng qızılı soyuducular lazımdır.</p>
+            </div>
+
+            <div class="nisq-card">
+              <h4>🧊 2. İsti Otaqda Əriyən Buz (Səs-küy)</h4>
+              <p>Kubitlər son dərəcə həssasdır: ən kiçik istilik, işıq və ya titrəyiş onların məlumatını saniyənin mində birində pozur (buna <strong>dekoherensiya</strong> deyilir).</p>
+            </div>
+
+            <div class="nisq-card">
+              <h4>🛡️ 3. Xəta Düzəltmə Çətinliyi</h4>
+              <p>Xətaları aradan qaldırmaq üçün <strong>1 tam etibarlı kubit</strong> almaq naminə <strong>100 – 1,000 fiziki kubiti</strong> birlikdə işlətmək lazım gəlir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLAYD 14: 9 MEYARLI MÜQAYİSƏ CƏDVƏLİ (KLASSİK VS KVANT)
+      ===================================================================== -->
+      <section class="slide-section" id="section-13" data-index="13">
+        <div class="section-heading">
+          <span class="section-tag">Slayd 14 · Böyük Müqayisə</span>
+          <h2>Klassik vs Kvant Sistemləri: 9 Əsas Fərq</h2>
+          <p>Bütün əsas fərqlər bir cədvəldə. Kateqoriyaya görə süzün və ya istənilən sətrin yanındakı <strong>+</strong> düyməsi ilə qısa izahı açın.</p>
         </div>
 
         <div class="panel-card">
@@ -1126,7 +1191,7 @@
               <button class="chip-btn active" data-cat="all">Hamısı (9)</button>
               <button class="chip-btn" data-cat="fundamentals">Əsaslar (3)</button>
               <button class="chip-btn" data-cat="hardware">Aparat &amp; Fizika (3)</button>
-              <button class="chip-btn" data-cat="scale">Proqram &amp; Miqyas (3)</button>
+              <button class="chip-btn" data-cat="scale">İstifadə &amp; Güc (3)</button>
             </div>
             <div class="highlight-group" id="compHighlightToggles">
               <button class="chip-btn active" data-hl="none">Bərabər Görünüş</button>
@@ -1139,10 +1204,10 @@
             <table class="comparison-table" id="comparisonTable">
               <thead>
                 <tr>
-                  <th style="width: 16%;">Meyar</th>
-                  <th style="width: 39%;" class="th-classical">Klassik Hesablama (CPU / GPU)</th>
-                  <th style="width: 39%;" class="th-quantum">Kvant Hesablama (QPU)</th>
-                  <th style="width: 6%;">Təhlil</th>
+                  <th style="width: 18%;">Meyar</th>
+                  <th style="width: 38%;" class="th-classical">Klassik Kompüter (CPU / GPU)</th>
+                  <th style="width: 38%;" class="th-quantum">Kvant Kompüteri (QPU)</th>
+                  <th style="width: 6%;">İzah</th>
                 </tr>
               </thead>
               <tbody id="comparisonTbody">
@@ -1154,181 +1219,79 @@
       </section>
 
       <!-- =====================================================================
-           SECTION 9: TƏTBİQLƏR, KİBERTƏHLÜKƏSİZLİK VƏ NİSQ MƏHDUDİYYƏTLƏRİ
+           SLAYD 15: GƏLƏCƏK, TƏHLÜKƏSİZLİK, YEKUN VƏ SADƏ LÜĞƏT
       ===================================================================== -->
-      <section class="slide-section" id="section-8" data-index="8">
+      <section class="slide-section" id="section-14" data-index="14">
         <div class="section-heading">
-          <span class="section-tag tag-quantum">Bölmə 09 · Real Təsirlər, Təhlükəsizlik &amp; Məhdudiyyətlər</span>
-          <h2>Tətbiq Sahələri, Post-Kvant Kriptoqrafiya və NISQ Çətinlikləri</h2>
-          <p>Kvant texnologiyalarının sənaye perspektivləri, qlobal kibertəhlükəsizlik keçidi və xətaya davamlı sistemlərə gedən mühəndislik yolu.</p>
+          <span class="section-tag">Slayd 15 · Gələcək və Yekun</span>
+          <h2>Harada İstifadə Olunacaq, Təhlükəsizlik və Yekun</h2>
         </div>
 
-        <!-- 3 Application Domains -->
         <div class="grid-3">
           <article class="info-card accent-quantum">
-            <div class="card-kicker">Tətbiq 01 · Ən Yüksək Potensial</div>
-            <h3>Kimya və Materialşünaslıq</h3>
-            <p>Molekulların elektron strukturu mahiyyətcə kvant problemidir. Yeni batareya katodları, otaq temperaturunda katalizatorlar, gübrə sintezi (FeMoco) və hədəfli dərman dizaynında dəqiq simulyasiya vəd edir.</p>
+            <div class="card-kicker">💊 Elm və Tibb</div>
+            <h3>Yeni Dərman və Batareyalar</h3>
+            <p>Molekulları dəqiq modelləşdirərək daha güclü elektrik maşın batareyaları, yeni materiallar və dərmanlar hazırlamaq mümkün olacaq.</p>
           </article>
+
           <article class="info-card accent-classical">
-            <div class="card-kicker">Tətbiq 02 · Kombinatorika</div>
-            <h3>Optimallaşdırma və Maliyyə</h3>
-            <p>Qlobal logistika marşrutları, enerji şəbəkələrinin yük paylanması, investisiya portfelinin optimallaşdırılması və kvant Monte-Karlo risk təhlili (QAOA və amplitud qiymətləndirməsi).</p>
+            <div class="card-kicker">🔐 İnternet Təhlükəsizliyi (PQC)</div>
+            <h3>Köhnə Qıfıldan Yeni Kilidə</h3>
+            <p>Gələcəkdə güclü kvant kompüterləri indiki RSA şifrələrini aça bilər. Buna görə 2024-cü ildə kvanta davamlı yeni şifrə standartları (<strong>PQC</strong>) artıq qəbul olunub.</p>
           </article>
+
           <article class="info-card accent-quantum">
-            <div class="card-kicker">Tətbiq 03 · Tədqiqat Mərhələsi</div>
-            <h3>Kvant Süni İntellekt (Kvant AI)</h3>
-            <p>Kvant nüvə metodları (Quantum Kernels) və parametrik kvant neyron dövrələri. Klassik böyük verilənlərin kvant vəziyyətinə yüklənməsi hələ əsas dar boğazdır, lakin kvant mənşəli verilənlərdə üstünlük gözlənilir.</p>
+            <div class="card-kicker">🤝 Hibrid Gələcək</div>
+            <h3>CPU + QPU Birgə İşləyəcək</h3>
+            <p>Gündəlik idarəetməni adi prosessor (CPU), ən çətin elmi hesablama hissəsini isə bulud üzərindən kvant prosessoru (QPU) yerinə yetirəcək.</p>
           </article>
-        </div>
-
-        <!-- Cybersecurity & NIST 2024 PQC -->
-        <div class="panel-card security-panel">
-          <div class="panel-header">
-            <div>
-              <span class="section-tag tag-amber">Kibertəhlükəsizlik &amp; Standartlaşdırma</span>
-              <h3>RSA/ECC Təhlükəsi, NIST 2024 PQC Standartları və QKD Fərqi</h3>
-            </div>
-          </div>
-
-          <div class="security-grid">
-            <div class="sec-box sec-threat">
-              <h4>⚠ Kvant Təhlükəsi: RSA &amp; ECC</h4>
-              <p>Gələcəkdə milyonlarla fiziki kubitli xətaya davamlı kvant kompüteri (CRQC) yarandıqda, <strong>Şor alqoritmi</strong> açıq açarlı RSA, Diffie-Hellman və Elliptik Əyri (ECC) kriptoqrafiyasını sındıra bilər. Buna görə <em>"İndi Topla, Sonra Deşifrələ"</em> (Harvest Now, Decrypt Later) riski artıq bu gündən keçidi zəruri edir.</p>
-              <p class="sec-subnote">Simmetrik kriptoqrafiya (<strong>AES-256</strong>, <strong>SHA-3</strong>) Qrover alqoritminə qarşı açar uzunluğunu artırmaqla təhlükəsiz qalır.</p>
-            </div>
-
-            <div class="sec-box sec-pqc">
-              <h4>🛡 NIST 2024 Post-Kvant Standartları (PQC)</h4>
-              <p>Klassik kompüterlərdə işləyən, həm klassik, həm də kvant hücumlarına davamlı yeni riyazi standartlar (Avqust 2024):</p>
-              <div class="pqc-chips">
-                <div class="pqc-item">
-                  <code>ML-KEM</code>
-                  <span>FIPS 203 · Qəfəs əsaslı açar kapsullama (CRYSTALS-Kyber)</span>
-                </div>
-                <div class="pqc-item">
-                  <code>ML-DSA</code>
-                  <span>FIPS 204 · Qəfəs əsaslı rəqəmsal imza (CRYSTALS-Dilithium)</span>
-                </div>
-                <div class="pqc-item">
-                  <code>SLH-DSA</code>
-                  <span>FIPS 205 · Heş əsaslı vəziyyətsiz imza (SPHINCS+)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="sec-box sec-qkd">
-              <h4>⇄ PQC vs QKD (Kvant Açar Paylanması)</h4>
-              <ul class="clean-list">
-                <li><strong>PQC:</strong> Proqram yeniləməsi ilə mövcud internetə (TLS, SSH, brauzerlər) dərhal tətbiq edilir; riyazi çətinliyə (qəfəs/heş) əsaslanır.</li>
-                <li><strong>QKD (məs. BB84):</strong> Fizika qanunlarına (klonlaşdırmama teoremi) əsaslanaraq dinləməni aşkarlayır, lakin xüsusi optik lif/peyk aparatı tələb edir və rəqəmsal imzanı əvəz etmir.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Errors, NISQ & Hybrid CPU+QPU Future -->
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <span class="section-tag tag-quantum">Xətalar, Korreksiya və Gələcək Arxitektura</span>
-              <h3>Dekoherensiya (\(T_1, T_2\)), Səth Kodu və Hibrid CPU + QPU Gələcəyi</h3>
-            </div>
-          </div>
-
-          <div class="nisq-grid">
-            <div class="nisq-card">
-              <h4>1. Dekoherensiya (\(T_1\) və \(T_2\))</h4>
-              <p>Ətraf mühitlə istənilməyən qarşılıqlı təsir kvant informasiyasını pozur:</p>
-              <ul class="clean-list">
-                <li><strong>\(T_1\) (Relaksasiya müddəti):</strong> Həyəcanlanmış \(|1\rangle\) vəziyyətinin enerji itirərək \(|0\rangle\)-a çökmə müddəti.</li>
-                <li><strong>\(T_2\) (Defazasiya / Koherentlik):</strong> Superpozisiyadakı nisbi fazanın itmə müddəti (\(T_2 \le 2T_1\)).</li>
-              </ul>
-            </div>
-
-            <div class="nisq-card">
-              <h4>2. Fiziki vs Məntiqi Kubit &amp; Səth Kodu</h4>
-              <p>Səs-küylü <strong>fiziki kubitlər</strong> birbaşa dərin alqoritmləri icra edə bilmir. <strong>Səth kodu (Surface Code)</strong> 2D kubit şəbəkəsində köməkçi stabilizator ölçmələri apararaq xətaları vəziyyəti pozmadan aşkarlayır; <strong>1 etibarlı məntiqi kubit</strong> üçün təxminən <strong>100 – 1,000 fiziki kubit</strong> tələb olunur.</p>
-            </div>
-
-            <div class="nisq-card">
-              <h4>3. NISQ Dövrü → Hibrid CPU + QPU</h4>
-              <p>Con Preskillin (2018) tərif etdiyi <strong>NISQ</strong> (Noisy Intermediate-Scale Quantum) dövründə tam xəta korreksiyası olmadan 50–1000+ kubitlə eksperimentlər aparılır. Yaxın və uzaq gələcək <strong>Hibrid Superkompüterlərdir</strong>:</p>
-              <div class="hybrid-flow">
-                <span class="hf-node hf-cpu">CPU / GPU (İdarəetmə, Öncəki Emal, Optimizasiya)</span>
-                <span class="hf-arrow">⇄</span>
-                <span class="hf-node hf-qpu">QPU (Kvant Alt-məsələ, Simulyasiya)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 10: NƏTİCƏ, TERMİNLƏR LÜĞƏTİ VƏ ƏDƏBİYYAT
-      ===================================================================== -->
-      <section class="slide-section" id="section-9" data-index="9">
-        <div class="section-heading">
-          <span class="section-tag">Bölmə 10 · Yekun Təhlil &amp; İstinadlar</span>
-          <h2>Nəticə, Axtarış Edilə Bilən Terminlər Lüğəti və Ədəbiyyat</h2>
         </div>
 
         <!-- Conclusion Card -->
         <div class="conclusion-card">
-          <h3>Yekun Akademik Nəticə</h3>
+          <h3>Yekun Nəticə</h3>
           <p>
-            Klassik və kvant hesablama sistemlərinin müqayisəli təhlili göstərir ki, bu iki texnologiya bir-birinə rəqib deyil, <strong>hesablama elminin bir-birini tamamlayan iki qanadıdır</strong>. Klassik sistemlər yüksək etibarlılıq, otaq temperaturunda işləmə və deterministik universal proqram təminatı ilə rəqəmsal sivilizasiyanın onurğası olaraq qalacaqdır. Kvant sistemləri isə xəta korreksiyası (məntiqi kubitlər) və aparat miqyaslanması yetkinləşdikcə, kimya, materialşünaslıq, kriptoqrafiya və mürəkkəb optimallaşdırma sahələrində klassik superkompüterlərin qarşısındakı eksponensial səddi aşan ixtisaslaşmış <strong>hibrid QPU sürətləndiriciləri</strong> rolunu oynayacaqdır.
+            Klassik və kvant kompüterləri bir-birinin rəqibi deyil, <strong>bir-birini tamamlayan iki fərqli alətdir</strong>. Adi kompüterlər gündəlik həyatımızın əsas dayağı olaraq qalacaq; kvant kompüterləri isə elm, tibb, enerji və təhlükəsizlikdə bəşəriyyətin qarşısındakı ən çətin məsələləri açan yeni açar olacaqdır.
           </p>
           <div class="conclusion-highlights">
-            <span class="c-pill">Deterministik Əsas: Klassik CPU/GPU</span>
-            <span class="c-pill">Eksponensial Kvant Alt-məsələlər: QPU</span>
-            <span class="c-pill">Təhlükəsizlik Keçidi: NIST 2024 PQC</span>
+            <span class="c-pill">💻 Gündəlik Güc: Klassik CPU/GPU</span>
+            <span class="c-pill">⚛️ Xüsusi Elmi Sürət: Kvant QPU</span>
+            <span class="c-pill">🛡️ Yeni Müdafiə: Post-Kvant Şifrələmə</span>
           </div>
         </div>
 
-        <!-- Interactive Searchable Glossary -->
+        <!-- Interactive Searchable Simple Glossary -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <span class="section-tag tag-quantum">İnteraktiv Lüğət</span>
-              <h3>Əsas Terminlər Lüğəti (Glossary)</h3>
+              <span class="section-tag tag-quantum">Sürətli Axtarış</span>
+              <h3>Sadə Terminlər Lüğəti</h3>
             </div>
             <div class="search-box">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input type="search" id="glossarySearch" placeholder="Termin axtar (məs: Kubit, Oracle, Fidelity)..." aria-label="Terminlər lüğətində axtarış" />
+              <input type="search" id="glossarySearch" placeholder="Söz axtar (məs: Kubit, Dolaşıqlıq, NISQ)..." aria-label="Sadə terminlər lüğətində axtarış" />
             </div>
           </div>
 
           <div class="glossary-grid" id="glossaryGrid">
             <!-- Populated from data.js -->
           </div>
-          <p class="empty-state hidden" id="glossaryEmpty">Axtarışınıza uyğun termin tapılmadı.</p>
-        </div>
+          <p class="empty-state hidden" id="glossaryEmpty">Axtarışınıza uyğun söz tapılmadı.</p>
 
-        <!-- Academic References -->
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <span class="section-tag">İstinadlar</span>
-              <h3>Akademik Ədəbiyyat Siyahısı</h3>
-            </div>
-          </div>
-
-          <ol class="references-list">
-            <li><strong>Nielsen, M. A., &amp; Chuang, I. L. (2010).</strong> <em>Quantum Computation and Quantum Information</em> (10th Anniversary Edition). Cambridge University Press.</li>
-            <li><strong>Feynman, R. P. (1982).</strong> Simulating physics with computers. <em>International Journal of Theoretical Physics</em>, 21(6–7), 467–488.</li>
-            <li><strong>Deutsch, D. (1985).</strong> Quantum theory, the Church–Turing principle and the universal quantum computer. <em>Proceedings of the Royal Society A</em>, 400(1818), 97–117.</li>
-            <li><strong>Shor, P. W. (1994).</strong> Algorithms for quantum computation: discrete logarithms and factoring. <em>Proceedings of the 35th Annual Symposium on Foundations of Computer Science (FOCS)</em>, IEEE, 124–134.</li>
-            <li><strong>Grover, L. K. (1996).</strong> A fast quantum mechanical algorithm for database search. <em>Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC)</em>, 212–219.</li>
-            <li><strong>Preskill, J. (2018).</strong> Quantum Computing in the NISQ era and beyond. <em>Quantum</em>, 2, 79.</li>
-            <li><strong>Arute, F., et al. (Google AI Quantum). (2019).</strong> Quantum supremacy using a programmable superconducting processor. <em>Nature</em>, 574, 505–510.</li>
-            <li><strong>IBM Quantum Learning.</strong> <em>Basics of Quantum Information &amp; Qiskit Documentation</em>. IBM Quantum Platform (learning.quantum.ibm.com).</li>
-            <li><strong>NIST (2024).</strong> <em>Post-Quantum Cryptography Standardization: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)</em>. National Institute of Standards and Technology, U.S. Department of Commerce.</li>
-          </ol>
+          <details class="ref-details">
+            <summary>Əsas İstifadə Olunan Mənbələr (Göstər / Gizlət)</summary>
+            <ol class="references-list">
+              <li><strong>Nielsen, M. A., &amp; Chuang, I. L. (2010).</strong> <em>Quantum Computation and Quantum Information</em>. Cambridge University Press.</li>
+              <li><strong>Feynman, R. P. (1982).</strong> Simulating physics with computers. <em>Int. J. Theoretical Physics</em>.</li>
+              <li><strong>Shor, P. W. (1994)</strong> &amp; <strong>Grover, L. K. (1996).</strong> Kvant faktorizasiya və axtarış alqoritmləri.</li>
+              <li><strong>IBM Quantum Learning.</strong> <em>Qiskit Documentation &amp; Basics of Quantum Information</em>.</li>
+              <li><strong>NIST (2024).</strong> <em>Post-Quantum Cryptography Standards (FIPS 203, 204, 205)</em>.</li>
+            </ol>
+          </details>
 
           <footer class="presentation-footer">
             <div>Bakı Mühəndislik Universiteti (BMU) · Kompüter Mühəndisliyi (I kurs)</div>
-            <div>Hazırladılar: <strong>İlkin Əliyev, Heydərli Murad, Yusif Ələkbərzadə</strong> · Fənn: İnformatika və kompüter mühəndisliyi</div>
+            <div>Hazırladılar: <strong>Yusif Ələkbərzadə, İlkin Əliyev, Heydərli Murad</strong> · Mövzu 25</div>
           </footer>
         </div>
       </section>
@@ -1337,9 +1300,9 @@
 
     <!-- Bottom Slide Navigation Bar (visible in Deck mode) -->
     <footer class="deck-bottom-bar" id="deckBottomBar">
-      <button class="deck-step-btn" id="bottomPrevBtn">← Əvvəlki Bölmə</button>
-      <div class="deck-dots" id="deckDots" aria-label="Bölmə göstəriciləri"></div>
-      <button class="deck-step-btn primary" id="bottomNextBtn">Növbəti Bölmə →</button>
+      <button class="deck-step-btn" id="bottomPrevBtn">← Əvvəlki Slayd</button>
+      <div class="deck-dots" id="deckDots" aria-label="Slayd göstəriciləri"></div>
+      <button class="deck-step-btn primary" id="bottomNextBtn">Növbəti Slayd →</button>
     </footer>
   </div>
 
